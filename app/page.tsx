@@ -1,7 +1,16 @@
 
 import { HousePlus, HouseHeart, ClockAlert } from "lucide-react";
 import TaskCard from "@/components/TaskCard";
-export default function Home() {
+import supabase from "@/lib/supabase";
+
+
+
+export default async function Home() {
+  const {data, error} = await supabase
+    .from("test_items")
+    .select("*");
+    console.log(data);
+    console.log(error);
   return (
    <div className="flex flex-col gap-8 mx-4 my-4">
     <div className=" flex flex-row justify-between items-center">
