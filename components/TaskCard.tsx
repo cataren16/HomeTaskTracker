@@ -1,22 +1,63 @@
-import type { LucideIcon } from "lucide-react";
+'use client'
 
-type TaskCardProps ={
-    background: string;
-    text: string;
-    icon: LucideIcon;
+import {CircleCheckBig} from 'lucide-react'
+import { useState } from 'react';
+import {
+    Trash2,
+    Bath,
+    Utensils,
+    Circle,
+    BedDouble,
+    Sparkles,
+    Wind
+} from "lucide-react";
+
+const activityIconRegistry = {
+    trash: Trash2,
+    bath: Bath,
+    dishes: Utensils,
+    vacuum: Wind,
+    mop: Sparkles,
+    bed: BedDouble,
 };
 
+type TaskCardProps={
+    name: string;
+    description: string;
+    daily_limit: number|null;
+    icon_key: string;
+}
+
 export default function TaskCard({
-    background,
-    text,
-    icon,
+    name,
+    description,
+    daily_limit,
+    icon_key,
+    
 }: TaskCardProps){
 
-    const Icon = icon;
+       const Icon = activityIconRegistry[icon_key as keyof typeof activityIconRegistry] ?? Circle
+       const [selected, setSelected]= useState(false)
     return(
-        <div className={`flex items-center justify-center ${background} rounded-lg w-full max-w-md p-6 text-lg text-[#FFF5F5] font-semibold shadow-md hover:shadow-lg cursor-pointer transition-shadow duration-200 gap-2`}>
-        <Icon size={24}/>
-        {text}</div>
-
+        <div className='flex relative bg-[#FEFCFC] justify-between rounded-lg shadow-md w-full px-3 py-3 gap-3 cursor-pointer hover:shadow-lg hover:bg-[#A35C7A]/5'
+         onClick={() => setSelected(!selected)}>
+            <div className='flex items-center justify-center bg-[#A35C7A]/50 py-3 px-4 rounded-lg'>
+                <Icon size={20} className='text-[#FFF5F5]'/>
+            </div>
+            <div className='flex flex-col flex-1 justify-center items-start gap-1 '>
+                <h1 className='font-bold text-md '>{name}</h1>
+                <p className='text-xs font-medium text-[#7C7C7C]'>{description}</p>
+            </div>
+            <div className='flex flex-col items-center justify-center gap-1 bg-[#A35C7A]/10 rounded-lg px-2 py-2'>
+                <p className='text-xs font-medium text-[#7C7C7C]'>Limită/zi</p>
+                <p className='text-xs font-semibold text-[#7C7C7C]'>{daily_limit ?? "Ꝏ"}</p>
+            </div>  
+            {selected &&(
+                <div className='absolute inset-0 bg-[#C890A7]/25 w-full h-full rounded-lg '>
+                    <CircleCheckBig size={22}   strokeWidth={2.5} className='absolute -top-2 -right-1 text-[#A35C7A]'/>
+                </div>
+                
+            )}    
+        </div>
     );
 }

@@ -2,7 +2,7 @@
 
 
 import { HousePlus, HouseHeart, ClockAlert } from "lucide-react";
-import TaskCard from "@/components/TaskCard";
+import OptionCard from "@/components/OptionCard";
 import supabase from "@/lib/supabase";
 import Header from "@/components/Header";
 import { useEffect } from "react";
@@ -52,25 +52,32 @@ export default function Home() {
 
 
   return (
-   <div className="w-screen h-screen bg-[#FBF5E5]">
+   <div className="w-screen h-screen bg-[#F3E9EC]">
     <Header/>
    <div className="flex flex-col gap-8 mx-4 my-4 ">
     <div className=" flex flex-row justify-between items-center">
 
     </div>
     <div className="flex flex-col items-center gap-4">
-      <TaskCard
+      <OptionCard
             background="bg-[#E2B4BD]"
             text="Inregistreaza Task"
-            icon={HousePlus}/>
-      <TaskCard
+            icon={HousePlus}
+            href="/register-task"
+            />
+
+      <OptionCard
             background="bg-[#C890A7]"
             text="Istoric Task"
-            icon={HouseHeart}/>
-      <TaskCard
+            icon={HouseHeart}
+            href="/register-task"
+            />
+      <OptionCard
             background="bg-[#A35C7A]"
             text="Utimele dati"
-            icon={ClockAlert}/>
+            icon={ClockAlert}
+             href="/register-task"
+            />
     </div>
    </div>
    </div>

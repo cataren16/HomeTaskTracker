@@ -1,6 +1,6 @@
 "use client"
 
-import {  MopSparkles, UserShield, LogOut } from "lucide-react";
+import {  House, UserShield, LogOut } from "lucide-react";
 import { useRouter } from "next/navigation";
 import supabase from "@/lib/supabase";
 
@@ -20,15 +20,20 @@ export default function Header(){
 
 
     return(
-        <header className="w-full flex justify-between items-center bg-[#A35C7A] py-2 px-3 rounded-sm shadow-lg">
-            <div className="flex gap-1">
-                <MopSparkles size={25} className="text-[#FBF5E5]"/>
-                <h1 className="font-semibold text-xl text-[#FBF5E5]">Home Task Tracker</h1>
+        <header className="w-full flex justify-between items-center bg-[#EFE3E7] py-2 px-3 rounded-sm shadow-lg">
+            <div className="flex items-center justify-center gap-2">
+                <House size={35} className="text-[#A35C7A]"/>
+                <div className="flex flex-col items-left justify-center">
+                    <h1 className="font-extrabold text-md text-[#A35C7A]">Home Task Tracker</h1>
+                    <p className="-mt-1 text-xs font-light text-[#7C7C7C]">Contabilitate în salahorie!</p>
+                    
+                </div>
+                
             </div>
             <div className="flex items-center justify-center gap-5">
-                <UserShield size={25} className="text-[#FBF5E5]"/>
+                <UserShield size={25} className="text-[#A35C7A]"/>
                 <button type="button" className="cursor-pointer" onClick={handleLogOut}>
-                    <LogOut size={25} className="text-[#FBF5E5]"/>
+                    <LogOut size={25} className="text-[#A35C7A] "/>
                 </button>
                 
             </div>
