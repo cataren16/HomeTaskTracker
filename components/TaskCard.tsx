@@ -45,7 +45,7 @@ export default function TaskCard({
                 <Icon size={20} className='text-[#FFF5F5]'/>
             </div>
             <div className='flex flex-col flex-1 justify-center items-start gap-1 '>
-                <h1 className='font-bold text-md '>{name}</h1>
+                <h1 className='font-bold text-md  text-[#616161] '>{name}</h1>
                 <p className='text-xs font-medium text-[#7C7C7C]'>{description}</p>
             </div>
             <div className='flex flex-col items-center justify-center gap-1 bg-[#A35C7A]/10 rounded-lg px-2 py-2'>

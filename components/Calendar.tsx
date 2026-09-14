@@ -78,7 +78,7 @@ export default function Calendar(){
                     <ChevronLeft size={25} strokeWidth={3} className=" cursor-pointer text-[#A35C7A]" />
                 </button>
                 
-                <div className="font-semibold text-lg">{months[currentMonth]}  {currentYear}</div>
+                <div className="font-semibold text-lg  text-[#616161]">{months[currentMonth]}  {currentYear}</div>
                  <button type="button" onClick={nextMonth}>
                     <ChevronRight size={25} strokeWidth={3} className=" cursor-pointer text-[#A35C7A]"/>
                 </button>
@@ -94,7 +94,7 @@ export default function Calendar(){
             {days.map((day) => (
             <div 
                 key={day} 
-                className={`flex items-center justify-center h-8 w-8 cursor-pointer font-medium ${selectedDate.day === day &&
+                className={`flex items-center justify-center h-8 w-8 cursor-pointer font-medium  text-[#616161] ${selectedDate.day === day &&
                                                                         selectedDate.month === currentMonth &&
                                                                         selectedDate.year === currentYear ? "bg-[#A35C7A] text-white rounded-2xl shadow-[0_0_12px_rgba(163,92,122,0.40)]" : ""}`}
                 onClick={() => setSelected({
