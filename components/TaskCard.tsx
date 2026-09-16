@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 
 const activityIconRegistry = {
-    trash: Trash2,
+     trash: Trash2,
     bath: Bath,
     dishes: Utensils,
     vacuum: Wind,
