@@ -22,17 +22,21 @@ const activityIconRegistry = {
 };
 
 type TaskCardProps={
+    id: string, 
     name: string;
     description: string;
     daily_limit: number|null;
     icon_key: string;
+    onSelectedTask : (id: string) => void;
 }
 
 export default function TaskCard({
+    id,
     name,
     description,
     daily_limit,
     icon_key,
+    onSelectedTask
     
 }: TaskCardProps){
 
@@ -40,7 +44,7 @@ export default function TaskCard({
        const [selected, setSelected]= useState(false)
     return(
         <div className='flex relative bg-[#FEFCFC] justify-between rounded-lg shadow-md w-full px-3 py-3 gap-3 cursor-pointer hover:shadow-lg hover:bg-[#A35C7A]/5'
-         onClick={() => setSelected(!selected)}>
+         onClick={() => {setSelected(!selected); {onSelectedTask(id)}}}>
             <div className='flex items-center justify-center bg-[#A35C7A]/50 py-3 px-4 rounded-lg'>
                 <Icon size={20} className='text-[#FFF5F5]'/>
             </div>

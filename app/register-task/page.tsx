@@ -1,6 +1,7 @@
 "use client"
 
 import Header from "@/components/Header";
+import {CalendarCog, ChevronDown,ChevronUp, SquareCheckBig,Check } from 'lucide-react'
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import TaskCard from "@/components/TaskCard";
@@ -13,6 +14,22 @@ export default function RegisterPage(){
 
 const router = useRouter();
 const [activities, setActivities] = useState<any[]>([]);
+const  [date, setDate] = useState(new Date());
+const [showCalendar, setShowCalendar] = useState(false);
+const [selectedTaskIds, setSelectedTaskIds] = useState<string[]>([]);
+const [userId, setuserId] = useState<string>();
+
+function handleSelectedTask(id: string){
+    setSelectedTaskIds(previous =>{
+        if(previous.includes(id)){
+            return previous.filter(taskId => taskId!=id);
+        }
+
+        return [...previous, id ];
+    } )
+}
+
+
 
     useEffect(()=>{
 
@@ -25,6 +42,8 @@ const [activities, setActivities] = useState<any[]>([]);
                 router.push("/login");
                 return;
             }
+
+            setuserId(data.user.id);
 
             const {data: userProfile, error: profileError} = await supabase
                 .from("Utilizatori")
@@ -71,22 +90,84 @@ const [activities, setActivities] = useState<any[]>([]);
 
     },[]);
 
+    async function handleRegisterTask(selectedTasks : string[], date : Date){
+
+        const selectedDate = [
+                    date.getFullYear(),
+                    String(date.getMonth() + 1).padStart(2, "0"),
+                    String(date.getDate()).padStart(2, "0")
+                    ].join("-");
+
+        const {error} = await supabase.rpc("register_tasks", {
+        p_activities_id: selectedTasks,
+        p_date: date
+    });
+
+    if(error){
+         console.error("Eroare la salvare:", error.message);
+    return;
+    }
+
+    console.log("Taskurile au fost salvate!");  
+    }
 
     return(
-        <div className="flex flex-col w-full h-screen bg-[#FFF7F5] gap-5 w-full ">
+        <div className="flex flex-col items-center w-full min-h-screen bg-[#FFF7F5] gap-5 ">
             <Header/>
-            <Calendar/>
+            <div className="flex justify-center items-center bg-[#A35C7A]/10 w-full max-w-sm rounded-lg py-2 px-2  gap-2 shadow-[0_0_8px_rgba(163,92,122,0.40)]">
+                <div className=" flex justify-center items-center bg-[#A35C7A]  px-1 py-1 rounded-lg">
+                    <CalendarCog size={25} className="text-[#FFF5F5]"/> 
+                </div>
+                <div className="flex flex-1 capitalize whitespace-nowrap text-[#A35C7A] font-semibold items-center justify-center text-lg">
+                    {
+                        date.toLocaleDateString("ro-Ro",{
+                            day: "numeric",
+                            month: "long",
+                            year: "numeric"
+                        })
+                    }
+                </div>
+                <button  type="button" onClick={()=>setShowCalendar(!showCalendar)}>
+                    {showCalendar ?   <ChevronUp size={25} className="text-[#A35C7A]"/>:<ChevronDown size={25} className="text-[#A35C7A]"/>}
+                </button>
+                
+            </div>
+            {showCalendar && <Calendar onDateSelect={setDate}/>}
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 mx-3 gap-5">
             {activities.map((activity)=>(
                 <TaskCard
+                    key={activity.id}
+                    id={activity.id}
                     name={activity.nume}
                     description={activity.descriere}
                     daily_limit={activity.daily_limit}
                     icon_key={activity.icon_key}
+                    onSelectedTask={handleSelectedTask}
                 />
             ))
             }
            
+        </div>
+        <div className="flex gap-3  items-center justify-center bg-[#FEFCFC] w-full max-w-[600px] w-auto rounded-lg shadow-sm px-2 py-2 ">
+            < SquareCheckBig size={25} className="text-[#A35C7A]"/>
+            <div className="flex flex-col">
+                <p className="text-black text-md text-md font-semibold">{selectedTaskIds.length} taskuri selectate</p>
+                <p className="text-[#7C7C7C] text-sm">Vei înregistra aceste taskuri pentru {
+                        date.toLocaleDateString("ro-Ro",{
+                            day: "numeric",
+                            month: "long",
+                            year: "numeric"
+                        })
+                    }</p>
+            </div>
+                    
+            <button type="button"
+                    className="flex flex-1  items-center justify-center gap-3 rounded-lg bg-[#A35C7A] font-semibold text-[#FEFCFC] h-full cursor-pointer hover:opacity-70 "
+                    onClick={()=>handleRegisterTask(selectedTaskIds,date)}>
+                 <Check size={25}/>
+                 Confirma
+            </button>
+          
         </div>
         </div>
     );

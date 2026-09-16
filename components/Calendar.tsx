@@ -4,7 +4,9 @@ import {ChevronRight, ChevronLeft, Key} from 'lucide-react'
 
 
 
-export default function Calendar(){
+export default function Calendar({onDateSelect}: {
+    onDateSelect : (date:Date) => void
+}){
 
    
 
@@ -97,11 +99,13 @@ export default function Calendar(){
                 className={`flex items-center justify-center h-8 w-8 cursor-pointer font-medium  text-[#616161] ${selectedDate.day === day &&
                                                                         selectedDate.month === currentMonth &&
                                                                         selectedDate.year === currentYear ? "bg-[#A35C7A] text-white rounded-2xl shadow-[0_0_12px_rgba(163,92,122,0.40)]" : ""}`}
-                onClick={() => setSelected({
+                onClick={() => {setSelected({
                                             year: currentYear,
                                             month: currentMonth,
                                             day: day
-                })}
+                                }); 
+                                onDateSelect(new Date(currentYear, currentMonth, day));
+                            }}
             >{day}</div>
             ))}
             {endEmptySlots.map((_, index) => (
