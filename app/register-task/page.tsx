@@ -191,7 +191,7 @@ function handleSelectedTask(id: string){
     return(
         <div className="relative flex flex-col items-center w-full min-h-screen bg-[#FFF7F5] gap-5 ">
             <Header/>
-            <div className="flex flex-col items-center w-full gap-5 px-5">
+            <div className="flex flex-col items-center w-full gap-5 px-5 py-5">
             <div className="flex justify-center items-center bg-[#A35C7A]/10 w-full max-w-sm rounded-lg py-2 px-2  gap-2 shadow-[0_0_8px_rgba(163,92,122,0.40)]">
                 <div className=" flex justify-center items-center bg-[#A35C7A]  px-1 py-1 rounded-lg">
                     <CalendarCog size={25} className="text-[#FFF5F5]"/> 
@@ -231,8 +231,8 @@ function handleSelectedTask(id: string){
         <div className="flex gap-3 items-stretch justify-center bg-[#FEFCFC] w-full max-w-[600px] rounded-lg shadow-sm px-2 py-2 ">
             < SquareCheckBig size={25} className="text-[#A35C7A] self-center"/>
             <div className="flex flex-col">
-                <p className="text-black text-md text-md font-semibold hidden md:block">{selectedTaskIds.length} taskuri selectate</p>
-                <p className="text-black text-md text-md font-semibold md:hidden">{selectedTaskIds.length} selectate</p>
+                <p className="text-black text-md  font-semibold hidden md:block">{selectedTaskIds.length} taskuri selectate</p>
+                <p className="text-black text-md  font-semibold md:hidden">{selectedTaskIds.length} selectate</p>
 
                 <p className="text-[#7C7C7C] text-sm hidden md:block">Vei înregistra aceste taskuri pentru {
                         date.toLocaleDateString("ro-Ro",{
@@ -255,7 +255,7 @@ function handleSelectedTask(id: string){
                     className="flex flex-1  items-center justify-center gap-3 rounded-lg bg-[#A35C7A] font-semibold text-[#FEFCFC] cursor-pointer hover:opacity-70 "
                     onClick={()=>handleRegisterTask(selectedTaskIds,date)}>
                  <Check size={25}/>
-                 Confirma
+                <p className="text-white text-sm text-lg font-semibold hidden md:block">Confirmă</p>
             </button>
           
         </div>
