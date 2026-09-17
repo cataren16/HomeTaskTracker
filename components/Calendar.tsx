@@ -74,7 +74,7 @@ export default function Calendar({onDateSelect}: {
 
     
     return(
-        <div className="flex flex-col justify-center items-stretch bg-[#FEFCFC] gap-2 py-2 px-2 max-w-sm mx-auto rounded-2xl shadow-[0_0_15px_rgba(163,92,122,0.35)] w-[320px]">
+        <div className="flex flex-col justify-center items-stretch bg-[#FEFCFC] gap-2 py-2 px-2  mx-auto rounded-2xl shadow-[0_0_15px_rgba(163,92,122,0.35)] w-full max-w-[350px]">
             <div className="flex justify-between gap-5 ">
                 <button type="button" onClick={previousMonth}>
                     <ChevronLeft size={25} strokeWidth={3} className=" cursor-pointer text-[#A35C7A]" />

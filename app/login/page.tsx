@@ -100,7 +100,7 @@
         }
     }
         return(
-            <div className="flex min-h-screen items-center justify-center  bg-[#FFF5F5]">
+            <div className="flex min-h-screen items-center justify-center  bg-[#FFF5F5] px-4 ">
                 <div className="flex flex-col w-full max-w-sm items-center justify-center  rounded-3xl bg-[#C890A7] shadow-lg py-7 px-6 gap-4 ">
                     <div className="flex justify-center items-center text-2xl font-semibold text-[#FFF5F5] gap-1">
                             <MopSparkles size={24}/>
