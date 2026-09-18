@@ -81,7 +81,7 @@ return(
                                                                         : "Nu a fost efectuată"}</p>
             </div>
             <div className='flex items-center gap-1'>
-                <User size={20} className='shrink-0 text-[#A35C7A]'/>
+                <User size={20} className={`${activity_done ? `text-[#A35C7A]` : `text-[#5e5d5d]`}`}/>
                 <p className='relative top-1 text-sm font-light text-[#979797]'>De catre: {user_name ?? "-"}</p>
             </div>
 
