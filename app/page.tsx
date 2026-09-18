@@ -70,13 +70,13 @@ export default function Home() {
             background="bg-[#C890A7]"
             text="Istoric Task"
             icon={HouseHeart}
-            href="/register-task"
+            href="/last-done"
             />
       <OptionCard
             background="bg-[#A35C7A]"
             text="Utimele dati"
             icon={ClockAlert}
-             href="/register-task"
+             href="/last-done"
             />
     </div>
    </div>
