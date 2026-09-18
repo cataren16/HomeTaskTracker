@@ -1,0 +1,63 @@
+'use client'
+
+import Header from "@/components/Header";
+import LastDoneTaskCard from "@/components/LastDoneActivitiesCard";
+import { useEffect, useState } from "react";
+import supabase from "@/lib/supabase";
+
+type LoadLastDoneActivites = {
+    id: string,
+    user_name: string | null,
+    data_efectuarii: string | null,
+    icon_key: string | null,
+    activity_name: string | null
+}
+
+
+
+export default function lastDoneActivities(){
+
+   const [lastDoneActivities, setLastDoneActivities] = useState<LoadLastDoneActivites[]>([])
+
+    useEffect(()=>{
+
+        async function LoadLastDoneActivites(){
+
+            const {data, error } = await supabase.rpc("get_last_done_activities");
+
+            if(error){
+                console.error("Mesaj eroare:", error.message);
+                return;
+            }
+
+           setLastDoneActivities(data ?? []);
+        }
+
+        LoadLastDoneActivites();
+
+    },[])
+
+
+
+
+
+
+    return(
+
+        <div className=" flex flex-col items-center w-full min-h-screen bg-[#FFF7F5] gap-5">
+            <Header/>
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 w-full gap-5 px-5 py-5">
+           {lastDoneActivities.map((lastActivity)=>(
+                <LastDoneTaskCard
+                    key={lastActivity.id}
+                    user_name={lastActivity.user_name}
+                    data_efectuarii={lastActivity.data_efectuarii}
+                    icon_key={lastActivity.icon_key}
+                    activity_name={lastActivity.activity_name}
+                    activity_done={lastActivity.data_efectuarii !== null}
+                />
+           ))} 
+        </div>
+        </div>
+    )
+}
