@@ -52,7 +52,7 @@ export default function Home() {
 
 
   return (
-   <div className="w-screen h-screen bg-[#F3E9EC]">
+   <div className="flex flex-col items-center w-full min-h-screen bg-[#FFF7F5] gap-5">
     <Header/>
    <div className="flex flex-col gap-8 mx-4 my-4 ">
     <div className=" flex flex-row justify-between items-center">
@@ -70,7 +70,7 @@ export default function Home() {
             background="bg-[#C890A7]"
             text="Istoric Task"
             icon={HouseHeart}
-            href="/last-done"
+            href="/tasks-history"
             />
       <OptionCard
             background="bg-[#A35C7A]"
