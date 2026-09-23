@@ -3,16 +3,22 @@
 import {CalendarCheck2,ChevronDown,ChevronUp } from 'lucide-react'
 import { useState } from 'react'
 import TaskHistoryCard from './TaskHistoryCard'
-import type { loadAllTasks } from "@/types/taskHistory";
+import type { TaskHistoryItem } from "@/types/taskHistory";
 
 type historyTasksCard ={
+    current_user : string | null;
+    current_user_role : string | null;
     data_efectuarii : string,
-    taskuri_grupate : loadAllTasks[],
+    taskuri_grupate : TaskHistoryItem[],
+    onTaskUpdated: () => Promise<void>
 }
 
 export default function TasksHistoryCard({
+    current_user,
+    current_user_role,
     data_efectuarii,
-    taskuri_grupate
+    taskuri_grupate,
+    onTaskUpdated
 
   }: historyTasksCard){
 
@@ -20,7 +26,7 @@ export default function TasksHistoryCard({
 
     return(
 
-        <div className="flex flex-col items-center w-full bg-[#FFF7F5] gap-3 px-5 ">
+        <div className="flex flex-col items-center w-full bg-[#FFF7F5] gap-3 px-2 ">
               
                 <button type="button" 
                         className="flex justify-between items-center bg-[#A35C7A]/30 w-full rounded-lg px-2 py-4 shadow-[0_0_12px_rgba(163,92,122,0.30)]"
@@ -37,16 +43,23 @@ export default function TasksHistoryCard({
                        
                 </button>
                 
-                <div className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 w-full gap-5 px-5 ${showHistoryCards ? `visibile` : `hidden`}`}>
+                <div className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 w-full gap-5 px-2 ${showHistoryCards ? `visibile` : `hidden`}`}>
 
                     {
                         taskuri_grupate.map((task)=>(
                                 <TaskHistoryCard
                                             key={task.id_task}
+                                            id_activitate={task.id_activitate}
+                                            current_user={current_user}
+                                            current_user_role={current_user_role}
                                             user_name={task.user_name}
                                             created_at={task.created_at}
                                             activity_name={task.activity_name}
                                             icon_key={task.icon_key}
+                                            data_efectuarii={data_efectuarii}
+                                            id_posesor_task={task.id_posesor_task}
+                                            id_task={task.id_task}
+                                            onTaskUpdated={onTaskUpdated}
                                 />
                         ))
 

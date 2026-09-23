@@ -4,8 +4,9 @@ import {ChevronRight, ChevronLeft, Key} from 'lucide-react'
 
 
 
-export default function Calendar({onDateSelect}: {
-    onDateSelect : (date:Date) => void
+export default function Calendar({onDateSelect, markedDay}: {
+    onDateSelect : (date:Date) => void,
+    markedDay : Date
 }){
 
    
@@ -27,7 +28,7 @@ export default function Calendar({onDateSelect}: {
         "Decembrie"
         ];
 
-    const today = new Date();
+    const today = markedDay;
     const [currentYear, setCurrentYear] = useState(today.getFullYear());
     const [currentMonth, setCurrentMonth] = useState( today.getMonth());
 

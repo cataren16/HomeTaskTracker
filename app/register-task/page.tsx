@@ -210,7 +210,7 @@ function handleSelectedTask(id: string){
                 </button>
                 
             </div>
-            {showCalendar && <Calendar onDateSelect={setDate}/>}
+            {showCalendar && <Calendar onDateSelect={setDate} markedDay={new Date()}/>}
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 w-full gap-5">
             {activities.map((activity)=>(
                 <TaskCard
