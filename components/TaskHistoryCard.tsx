@@ -1,11 +1,21 @@
 
+'use client'
 import {CalendarCheck2, User,Clock,Pencil,Trash} from 'lucide-react'
+import { useState } from 'react';
+import EditTaskPopUp from './EditTaskPopUp';
 
 type loadTask={
+    id_activitate : string,
+    current_user : string | null,
+    current_user_role : string | null,
     user_name : string,
     created_at : string,
     activity_name : string,
-    icon_key : string
+    icon_key : string,
+    data_efectuarii : string,
+    id_posesor_task : string,
+    id_task : string,
+    onTaskUpdated: () => Promise<void>
 }
 
 import {
@@ -18,6 +28,7 @@ import {
     Wind
 } from "lucide-react";
 
+
 const lastDoneActivityIcon = {
      trash: Trash2,
     bath: Bath,
@@ -28,13 +39,21 @@ const lastDoneActivityIcon = {
 };
 
 export default function TaskHistoryCard({
+    id_activitate,
+    current_user,
+    current_user_role,
     user_name,
     created_at,
     activity_name,
-    icon_key
+    icon_key,
+    data_efectuarii,
+    id_posesor_task,
+    id_task,
+    onTaskUpdated
 }:loadTask){
 
      const Icon = lastDoneActivityIcon[icon_key as keyof typeof lastDoneActivityIcon ] ?? Circle
+     const[showEditPopUp, setShowEditPopUp]=useState(false);
 
     return(
     <div className=" flex flex-col md:flex-row justify-start items-center bg-[#FEFCFC] shadow-[0_0_12px_rgba(163,92,122,0.30)] rounded-xl px-2 py-2 gap-3">
@@ -70,19 +89,34 @@ export default function TaskHistoryCard({
             </div>
         </div>
         </div>
-            <div className='flex w-full min-w-0 gap-3 md:w-24 md:shrink-0 md:flex-col'>
-                <button type='button' className='flex justify-center items-center gap-1 px-2 py-2 bg-[#A35C7A] w-full rounded-lg cursor-pointer hover:bg-[#A35C7A]/50'>
+        {(current_user_role === 'ADMIN' || current_user === id_posesor_task) && (
+        
+                <>
+                <div className='flex w-full min-w-0 gap-3 md:w-24 md:shrink-0 md:flex-col'>
+                <button type='button'
+                        className='flex justify-center items-center gap-1 px-2 py-2 bg-[#A35C7A]/80 w-full rounded-lg cursor-pointer hover:bg-[#A35C7A]/50'
+                        onClick={()=>setShowEditPopUp(true)}>
+
                     <Pencil size={15}/>
                     Edit
                 </button>
 
-                <button type='button' className='flex justify-center items-center gap-1 px-2 py-2 bg-[#A35C7A] w-full rounded-lg cursor-pointer  hover:bg-[#A35C7A]/50'>
+                <button type='button' className='flex justify-center items-center gap-1 px-2 py-2 bg-[#A35C7A]/80 w-full rounded-lg cursor-pointer  hover:bg-[#A35C7A]/50'>
                     <Trash  size={15}/>
                     Delete
                 </button>
             </div>
 
+            {showEditPopUp && (<EditTaskPopUp markedDay={new Date(data_efectuarii + "T12:00:00")}  id_task={id_task} activity={{
+                                                                                                                id: id_activitate,
+                                                                                                                nume: activity_name,
+                                                                                                                icon_key: icon_key
+                                                                                                                                    }} onClosePopUp={() => setShowEditPopUp(false)} onTaskUpdated={onTaskUpdated}/>
+                                                                                                                                    
+            )}
 
-        </div>
+            </>
+           )}
+            </div>
     )
 }
