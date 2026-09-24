@@ -1,7 +1,7 @@
 
 'use client'
 
-import {UserRound,ChevronDown,ChevronUp} from 'lucide-react'
+import {ChevronDown,ChevronUp} from 'lucide-react'
 import { useState } from 'react'
 
 type DropDownOption = {
@@ -13,12 +13,16 @@ type CustomDropDownProps = {
     options: DropDownOption[];
     onSelectOption: (id: string | null) => void;
     selectedOptionId: string | null;
+    allOptionsMessage: string | null;
+    Icon: React.ElementType;
 }
 
 export default function CustomDropDown({
                                         options,
                                         onSelectOption,
-                                        selectedOptionId
+                                        selectedOptionId,
+                                        allOptionsMessage,
+                                        Icon
                                     }: CustomDropDownProps) {
 
     const [showDropDown, setShowDropDown] = useState(false);
@@ -30,22 +34,22 @@ export default function CustomDropDown({
             <div className={`flex justify-between items-center rounded-xl px-2 py-2 gap-10 m-1  ${showDropDown ? " bg-[#a35c7a00]" : " bg-[#FEFCFC] hover:bg-[#F1DDE2]/20"}`}
                 onClick={()=>setShowDropDown(!showDropDown)}>
                 
-                    <UserRound size={20} strokeWidth={2.5} className='text-[#C89FB0]'/>
-                    <p className='text-[#C89FB0] font-semibold text-md'>{selectedOption?.label ?? "Toți utilizatorii"}</p>
+                    <Icon size={20} strokeWidth={2.5} className='text-[#C89FB0]'/>
+                    <p className='text-[#C89FB0] font-semibold text-md'>{selectedOption?.label ?? allOptionsMessage }</p>
              
                 {showDropDown ? <ChevronDown size={20} strokeWidth={2.5} className='text-[#A35C7A]/70 '/> : <ChevronUp size={20} strokeWidth={2.5} className='text-[#A35C7A]/70 '/>}
             </div>
 
             {showDropDown && (
-                <div className=' absolute flex flex-col gap-1 bg-[#FEFCFC] w-full rounded-b-xl z-50 px-2 py-2'>
+                <div className=' absolute flex flex-col gap-1 bg-[#FEFCFC] w-full rounded-b-xl z-50 px-2 py-2 max-h-60 overflow-y-auto'>
 
                     <button
                         type="button"
                         className="flex gap-2 justify-center items-center text-[#A3728D] px-2 py-2 hover:bg-[#F1DDE2]/50 rounded-lg text-md font-semibold"
                         onClick={() => {onSelectOption(null), setShowDropDown(false)}}
                     >
-                        <UserRound size={17} strokeWidth={2.5}/>
-                        Toți utilizatorii
+                        <Icon size={17} strokeWidth={2.5}/>
+                         {allOptionsMessage}
                     </button>
                     {
                         options.map((option)=>(
@@ -54,7 +58,7 @@ export default function CustomDropDown({
                                     key={option.id}
                                     className=' flex gap-2 justify-center items-center text-[#A3728D] px-2 py-2 hover:bg-[#F1DDE2]/50 rounded-lg text-md font-semibold'
                                     onClick={()=> {onSelectOption(option.id),setShowDropDown(false)}}>
-                                    <UserRound size={17} strokeWidth={2.5}/>
+                                    <Icon size={17} strokeWidth={2.5}/>
                                     {option.label}
                             </button>
                         ))
