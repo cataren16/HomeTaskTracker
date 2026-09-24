@@ -7,6 +7,7 @@ import { useState, useEffect, use } from "react"
 import {TaskHistoryItem} from "@/types/taskHistory"
 import CustomDropDown from "@/components/CustomDropDown"
 import {UserRound, Menu} from 'lucide-react'
+import FiltruCalendar from "@/components/FiltruCalendar"
 
 
 type HistoryFilterUser = {
@@ -171,6 +172,8 @@ const filteredTasks = allTasks.filter(task => {
                     selectedOptionId={selectedActivity} 
                     allOptionsMessage={"Toate activitatile"}
                     Icon={Menu}/>
+
+                <FiltruCalendar/>
             </div>
              <div className="flex flex-col items-center w-full min-h-screen bg-[#FFF7F5] gap-9 py-4">
             {Object.entries(groupedTasks).map(([date, tasks]) => (
