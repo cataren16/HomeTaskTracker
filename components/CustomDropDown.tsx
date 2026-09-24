@@ -38,13 +38,22 @@ export default function CustomDropDown({
 
             {showDropDown && (
                 <div className=' absolute flex flex-col gap-1 bg-[#FEFCFC] w-full rounded-b-xl z-50 px-2 py-2'>
+
+                    <button
+                        type="button"
+                        className="flex gap-2 justify-center items-center text-[#A3728D] px-2 py-2 hover:bg-[#F1DDE2]/50 rounded-lg text-md font-semibold"
+                        onClick={() => {onSelectOption(null), setShowDropDown(false)}}
+                    >
+                        <UserRound size={17} strokeWidth={2.5}/>
+                        Toți utilizatorii
+                    </button>
                     {
                         options.map((option)=>(
                             <button 
                                     type='button' 
                                     key={option.id}
                                     className=' flex gap-2 justify-center items-center text-[#A3728D] px-2 py-2 hover:bg-[#F1DDE2]/50 rounded-lg text-md font-semibold'
-                                    onClick={()=> onSelectOption(option.id)}>
+                                    onClick={()=> {onSelectOption(option.id),setShowDropDown(false)}}>
                                     <UserRound size={17} strokeWidth={2.5}/>
                                     {option.label}
                             </button>
