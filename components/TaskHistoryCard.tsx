@@ -1,9 +1,10 @@
 
 'use client'
 import {CalendarCheck2, User,Clock,Pencil,Trash} from 'lucide-react'
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import EditTaskPopUp from './EditTaskPopUp';
 import WarningPopUp from "@/components/WarningPopUp"
+import ErrorPopUp from "@/components/ErrorPopUp"
 
 type loadTask={
     id_activitate : string,
@@ -28,6 +29,7 @@ import {
     Sparkles,
     Wind
 } from "lucide-react";
+import supabase from '@/lib/supabase';
 
 
 const lastDoneActivityIcon = {
@@ -56,6 +58,45 @@ export default function TaskHistoryCard({
      const Icon = lastDoneActivityIcon[icon_key as keyof typeof lastDoneActivityIcon ] ?? Circle
      const[showEditPopUp, setShowEditPopUp]=useState(false);
      const [showWarningPopUp, setShowWarningPopUp]=useState(false);
+     const [showErrorMessage, setShowErrorMessage]=useState<string | null>(null);
+
+
+
+    async function deteleTask(p_id_task : string){
+
+        const {error} = await supabase.rpc("delete_task", {
+                                        p_id_task: p_id_task
+                                    })
+
+        if(error){
+            setShowErrorMessage(error.message);
+            setShowWarningPopUp(false);
+            return false;
+        }
+
+        onTaskUpdated();
+        return true;
+    }
+
+
+
+    useEffect(()=>{
+
+            if(showErrorMessage === null) return;
+
+            const timer = setTimeout(()=>{
+                setShowErrorMessage(null);
+            },2000);
+
+
+
+            return () => clearTimeout(timer);
+
+
+        }, [showErrorMessage]);
+    
+
+
 
     return(
     <div className=" flex flex-col md:flex-row justify-start items-center bg-[#FEFCFC] shadow-[0_0_12px_rgba(163,92,122,0.30)] rounded-xl px-2 py-2 gap-3">
@@ -124,8 +165,15 @@ export default function TaskHistoryCard({
            )}
                
            {showWarningPopUp && (
-                    <WarningPopUp warningMessage="Vrei sigur sa stergi acest task?" />
+                    <WarningPopUp 
+                                warningMessage="Vrei sigur sa stergi acest task?"
+                                onClose={()=>setShowWarningPopUp(false)}
+                                onConfirm={()=>deteleTask(id_task)} />
                 )}
+
+            {showErrorMessage && (
+                <ErrorPopUp errorMessage={showErrorMessage}/>
+            )}
                 
             </div>
             
