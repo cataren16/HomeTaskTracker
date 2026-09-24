@@ -6,6 +6,7 @@ import supabase from "@/lib/supabase"
 import { useState, useEffect, use } from "react"
 import {TaskHistoryItem} from "@/types/taskHistory"
 import CustomDropDown from "@/components/CustomDropDown"
+import {UserRound, Menu} from 'lucide-react'
 
 
 type HistoryFilterUser = {
@@ -13,6 +14,10 @@ type HistoryFilterUser = {
     p_name: string;
 };
 
+type HistoryFilterActivity = {
+    id: string;
+    nume: string;
+};
 
 export default function TasksHistory(){
 
@@ -21,6 +26,8 @@ export default function TasksHistory(){
     const [currentUserRole, setCurrentUserRole]=useState<string | null>(null);
     const [users, setUsers] = useState<{ id: string; label: string }[]>([]);
     const [selectedUser, setSelectedUser]=useState<string | null>(null);
+    const [activities, setActivities] = useState<{ id: string; label: string }[]>([]);
+    const [selectedActivity, setSelectedActivity]=useState<string | null>(null);
 
 
     async function loadAllTasks(){
@@ -54,6 +61,32 @@ export default function TasksHistory(){
 
         console.log("Users din Supabase:", data);
     }
+
+    async function getAllActivities(){
+
+        const {data,error}= await supabase
+            .from("Activitati")
+            .select("id, nume")
+            .eq("status", "ACTIV")
+
+        if(error){
+            console.error("Mesaj eroare:", error.message);
+                return;
+        }
+
+
+        if(!data){
+            return;
+        }
+
+        setActivities(
+            data.map((activity: HistoryFilterActivity) => ({
+                id: activity.id,
+                label: activity.nume
+            }))
+);
+    }
+    
     useEffect(()=>{
 
         async function getCurrentUser(){
@@ -90,14 +123,19 @@ export default function TasksHistory(){
         getCurrentUser();
         loadAllTasks();
         getAllUsers();
+        getAllActivities();
         
     },[]);
 
-    const filteredTasks = selectedUser
-    ? allTasks.filter(
-        task => task.id_posesor_task === selectedUser
-      )
-    : allTasks;
+const filteredTasks = allTasks.filter(task => {
+    const matchesUser =
+        !selectedUser || task.id_posesor_task === selectedUser;
+
+    const matchesActivity =
+        !selectedActivity || task.id_activitate === selectedActivity;
+
+    return matchesUser && matchesActivity;
+});
 
     const groupedTasks = filteredTasks.reduce<Record<string, TaskHistoryItem[]>>(
     (acc, task) => {
@@ -120,7 +158,19 @@ export default function TasksHistory(){
         <div className="flex flex-col items-center w-full min-h-screen bg-[#FFF7F5] gap-5">
             <Header />
             <div className="flex flex-col md:flex-row justify-center items-center w-full gap-5 px-3">
-                <CustomDropDown options={users} onSelectOption={setSelectedUser} selectedOptionId={selectedUser}/>
+                <CustomDropDown 
+                    options={users} 
+                    onSelectOption={setSelectedUser} 
+                    selectedOptionId={selectedUser} 
+                    allOptionsMessage={"Toți utilizatorii"}
+                    Icon={UserRound}/>
+
+                 <CustomDropDown 
+                    options={activities} 
+                    onSelectOption={setSelectedActivity} 
+                    selectedOptionId={selectedActivity} 
+                    allOptionsMessage={"Toate activitatile"}
+                    Icon={Menu}/>
             </div>
              <div className="flex flex-col items-center w-full min-h-screen bg-[#FFF7F5] gap-9 py-4">
             {Object.entries(groupedTasks).map(([date, tasks]) => (
