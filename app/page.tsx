@@ -61,9 +61,11 @@ export default function Home() {
     <div className="flex flex-col items-center gap-4">
       <OptionCard
             background="bg-[#E2B4BD]"
-            text="Inregistreaza Task"
+            text="Marchează Task"
             icon={HousePlus}
             href="/register-task"
+            textSecundar="Adaugă o activitate nouă"
+         
             />
 
       <OptionCard
@@ -71,12 +73,16 @@ export default function Home() {
             text="Istoric Task"
             icon={HouseHeart}
             href="/tasks-history"
+            textSecundar="Vezi toate activitățile"
+        
             />
       <OptionCard
             background="bg-[#A35C7A]"
             text="Utimele dati"
             icon={ClockAlert}
              href="/last-done"
+             textSecundar="Când a fost făcut ultima dată?"
+           
             />
     </div>
    </div>

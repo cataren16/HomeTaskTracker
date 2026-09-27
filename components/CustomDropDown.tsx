@@ -37,7 +37,7 @@ export default function CustomDropDown({
                     <Icon size={20} strokeWidth={2.5} className='text-[#C89FB0]'/>
                     <p className='text-[#C89FB0] font-semibold text-md'>{selectedOption?.label ?? allOptionsMessage }</p>
              
-                {showDropDown ? <ChevronDown size={20} strokeWidth={2.5} className='text-[#A35C7A]/70 '/> : <ChevronUp size={20} strokeWidth={2.5} className='text-[#A35C7A]/70 '/>}
+                {showDropDown ? <ChevronUp size={20} strokeWidth={2.5} className='text-[#A35C7A]/70 '/> : <ChevronDown size={20} strokeWidth={2.5} className='text-[#A35C7A]/70 '/>}
             </div>
 
             {showDropDown && (

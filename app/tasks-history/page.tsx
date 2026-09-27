@@ -7,6 +7,7 @@ import { useState, useEffect, use } from "react"
 import {TaskHistoryItem} from "@/types/taskHistory"
 import CustomDropDown from "@/components/CustomDropDown"
 import {UserRound, Menu} from 'lucide-react'
+import FiltruCalendar from "@/components/FiltruCalendar"
 
 
 type HistoryFilterUser = {
@@ -28,6 +29,8 @@ export default function TasksHistory(){
     const [selectedUser, setSelectedUser]=useState<string | null>(null);
     const [activities, setActivities] = useState<{ id: string; label: string }[]>([]);
     const [selectedActivity, setSelectedActivity]=useState<string | null>(null);
+    const [selectedStartDate, setSelectedStartDate] = useState<Date | null>(null);
+    const [selectedEndDate, setSelectedEndDate] = useState<Date | null>(null);
 
 
     async function loadAllTasks(){
@@ -134,7 +137,23 @@ const filteredTasks = allTasks.filter(task => {
     const matchesActivity =
         !selectedActivity || task.id_activitate === selectedActivity;
 
-    return matchesUser && matchesActivity;
+    let matchesDate = true;
+
+    if (selectedStartDate && selectedEndDate) {
+        const startDate = formatDateForFilter(selectedStartDate);
+        const endDate = formatDateForFilter(selectedEndDate);
+
+        matchesDate =
+            task.data_efectuarii >= startDate &&
+            task.data_efectuarii <= endDate;
+    }
+    else if (selectedStartDate) {
+        const startDate = formatDateForFilter(selectedStartDate);
+
+        matchesDate = task.data_efectuarii === startDate;
+    }
+
+    return matchesUser && matchesActivity && matchesDate;
 });
 
     const groupedTasks = filteredTasks.reduce<Record<string, TaskHistoryItem[]>>(
@@ -153,6 +172,10 @@ const filteredTasks = allTasks.filter(task => {
     },
     {}
     );
+
+    function formatDateForFilter(date: Date) {
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+}
     return(
 
         <div className="flex flex-col items-center w-full min-h-screen bg-[#FFF7F5] gap-5">
@@ -171,6 +194,14 @@ const filteredTasks = allTasks.filter(task => {
                     selectedOptionId={selectedActivity} 
                     allOptionsMessage={"Toate activitatile"}
                     Icon={Menu}/>
+
+                <FiltruCalendar
+                    selectedEndDay={selectedEndDate}
+                    selectedStartDay={selectedStartDate}
+                    onRangeChange={(startDate, endDate)=>{
+                        setSelectedStartDate(startDate);
+                        setSelectedEndDate(endDate);
+                    }}/>
             </div>
              <div className="flex flex-col items-center w-full min-h-screen bg-[#FFF7F5] gap-9 py-4">
             {Object.entries(groupedTasks).map(([date, tasks]) => (
