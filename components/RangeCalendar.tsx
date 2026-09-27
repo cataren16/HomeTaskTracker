@@ -1,18 +1,13 @@
 'use client'
 import { useState } from "react";
 import {ChevronRight, ChevronLeft, Key} from 'lucide-react'
+import type {RangeCalendarProps} from "@/types/rangeCalendar"
 
-
-type RangeCalendar ={
-    startDate: Date | null
-    endDate: Date | null
-    onRangeChange: (startDate: Date | null, endDate: Date | null) => void
-}
 
 export default function RangeCalendar({
-        startDate, 
-        endDate,
-        onRangeChange}: RangeCalendar){
+        selectedStartDay, 
+        selectedEndDay,
+        onRangeChange}: RangeCalendarProps){
 
    
 
@@ -33,7 +28,7 @@ export default function RangeCalendar({
         "Decembrie"
         ];
 
-    const initialDate = startDate ?? new Date();
+    const initialDate = selectedStartDay ?? new Date();
 
     const [currentYear, setCurrentYear] = useState(initialDate.getFullYear());
     const [currentMonth, setCurrentMonth] = useState(initialDate.getMonth());
@@ -78,33 +73,33 @@ export default function RangeCalendar({
     const clickedDate = new Date(currentYear, currentMonth, day);
 
     // Primul click SAU avem deja un interval complet
-    if (startDate === null || endDate !== null) {
+    if (selectedStartDay === null || selectedEndDay !== null) {
         onRangeChange(clickedDate, null);
         return;
     }
 
     // Avem deja startDate și acesta este al doilea click
-    if (clickedDate < startDate) {
-        onRangeChange(clickedDate, startDate);
+    if (clickedDate < selectedStartDay) {
+        onRangeChange(clickedDate, selectedStartDay);
     } else {
-        onRangeChange(startDate, clickedDate);
+        onRangeChange(selectedStartDay, clickedDate);
     }
 }
 
 function isDayInRange(day: number) {
     const cellDate = new Date(currentYear, currentMonth, day);
 
-    if (startDate === null) {
+    if (selectedStartDay === null) {
         return false;
     }
 
     // A fost selectată doar prima zi
-    if (endDate === null) {
-        return cellDate.getTime() === startDate.getTime();
+    if (selectedEndDay === null) {
+        return cellDate.getTime() === selectedStartDay.getTime();
     }
 
     // Avem interval complet
-    return cellDate >= startDate && cellDate <= endDate;
+    return cellDate >= selectedStartDay && cellDate <= selectedEndDay;
 }
 
     

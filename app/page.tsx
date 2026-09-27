@@ -61,7 +61,7 @@ export default function Home() {
     <div className="flex flex-col items-center gap-4">
       <OptionCard
             background="bg-[#E2B4BD]"
-            text="Inregistreaza Task"
+            text="Marchează Task"
             icon={HousePlus}
             href="/register-task"
             textSecundar="Adaugă o activitate nouă"
