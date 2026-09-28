@@ -1,0 +1,85 @@
+'use client'
+import CustomTable from "@/components/table/CustomTable"
+import supabase from "@/lib/supabase";
+import { useState, useEffect } from "react";
+import UserTableCell from "@/components/table/UserTableCell";
+import RoleTableCell from "@/components/table/RoleTableCell";
+import StatusTableCell from "@/components/table/StatusTableCell";
+import NegativPozitivTableCell from "@/components/table/NegativPozitivTableCell"
+import TableActions from "@/components/table/TableActions";
+import Header from "@/components/Header";
+import {Plus} from "lucide-react"
+import CreateUserModal from "@/components/CreateUserModal"
+
+type AdminUser = {
+    p_id: string;
+    p_name: string;
+    p_rol: string;
+    p_status: string;
+    p_trebuie_schimbata_parola: boolean;
+    p_email: string;
+};
+
+const columns = [
+    "Utilizator",
+    "Rol",
+    "Status",
+    "Parolă Schimbată",
+    "Acțiuni"
+];
+
+
+export default function Users(){
+
+    const [users, setUsers] = useState<AdminUser[]>([]);
+    const [showAddUserModal, setShowAddUserModal]= useState(false);
+
+    async function loadUsers(){
+
+        const {data, error} = await supabase.rpc("get_all_users");
+
+        if(error){
+            console.error(error.message);
+            return;
+        }
+
+        setUsers(data ?? []);
+    }
+
+    useEffect(() => {
+        loadUsers();
+    }, []);
+
+
+    
+    const rows = users.map((user)=>({
+        id: user.p_id,
+        cells: [
+            <UserTableCell name={user.p_name} email={user.p_email}/>,
+            <RoleTableCell rol={user.p_rol}/>,
+            <StatusTableCell status={ user.p_status}/>,
+            <NegativPozitivTableCell stare={  user.p_trebuie_schimbata_parola}/>,
+            <TableActions/>
+        ]
+    }));
+    return(
+        <div className="flex flex-col items-center w-full min-h-screen bg-[#FFF7F5] gap-5 ">
+            <Header/>
+            <div className="flex flex-col justify-center items-end px-5 py-5 w-full gap-5">
+                <button 
+                    className=" flex items-center justify-center gap-2 bg-[#A35C7A] px-5 py-2 rounded-lg hover:bg-[#A35C7A]/50 hover:text-[#A35C7A] text-[#FFF7F5] cursor-pointer"
+                    onClick={()=>setShowAddUserModal(true)}>
+                    <Plus size={20} strokeWidth={2.5} />
+                    <p className="text-sm font-semibold ">Utilizator Nou</p>
+                </button>
+            <div className="flex justify-center items-center px-2 py-2 w-full rounded-2xl shadow-[0_0_12px_rgba(163,92,122,0.30)]">
+            <CustomTable
+                columns={columns}
+                rows={rows}/>
+            </div>
+            </div>
+
+            {showAddUserModal ? <CreateUserModal/> : null}
+        </div>
+    )
+}

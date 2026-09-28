@@ -55,9 +55,6 @@ export default function Home() {
    <div className="flex flex-col items-center w-full min-h-screen bg-[#FFF7F5] gap-5">
     <Header/>
    <div className="flex flex-col gap-8 mx-4 my-4 ">
-    <div className=" flex flex-row justify-between items-center">
-
-    </div>
     <div className="flex flex-col items-center gap-4">
       <OptionCard
             background="bg-[#E2B4BD]"

@@ -3,6 +3,7 @@
 import {  House, UserShield, LogOut } from "lucide-react";
 import { useRouter } from "next/navigation";
 import supabase from "@/lib/supabase";
+import Link from "next/link";
 
 export default function Header(){
 
@@ -31,8 +32,16 @@ export default function Header(){
                 
             </div>
             <div className="flex items-center justify-center gap-5">
-                <UserShield size={25} className="text-[#A35C7A]"/>
-                <button type="button" className="cursor-pointer" onClick={handleLogOut}>
+               <Link href="/admin">
+                      <UserShield 
+                        size={25} 
+                        className="text-[#A35C7A]"/>
+               </Link>
+              
+                <button 
+                    type="button" 
+                    className="cursor-pointer" 
+                    onClick={handleLogOut}>
                     <LogOut size={25} className="text-[#A35C7A] "/>
                 </button>
                 
