@@ -5,7 +5,7 @@ import TasksHistoryCard from "@/components/TasksHistoryCard"
 import supabase from "@/lib/supabase"
 import { useState, useEffect, use } from "react"
 import {TaskHistoryItem} from "@/types/taskHistory"
-import CustomDropDown from "@/components/CustomDropDown"
+import FilterDropdown from "@/components/FilterDropdown"
 import {UserRound, Menu} from 'lucide-react'
 import FiltruCalendar from "@/components/FiltruCalendar"
 
@@ -181,14 +181,14 @@ const filteredTasks = allTasks.filter(task => {
         <div className="flex flex-col items-center w-full min-h-screen bg-[#FFF7F5] gap-5">
             <Header />
             <div className="flex flex-col md:flex-row justify-center items-center w-full gap-5 px-3">
-                <CustomDropDown 
+                <FilterDropdown 
                     options={users} 
                     onSelectOption={setSelectedUser} 
                     selectedOptionId={selectedUser} 
                     allOptionsMessage={"Toți utilizatorii"}
                     Icon={UserRound}/>
 
-                 <CustomDropDown 
+                 <FilterDropdown 
                     options={activities} 
                     onSelectOption={setSelectedActivity} 
                     selectedOptionId={selectedActivity} 

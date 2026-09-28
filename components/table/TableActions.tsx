@@ -1,0 +1,17 @@
+
+import {Trash,Pencil} from "lucide-react"
+
+export default function TableActions(){
+
+    return(
+        <div className="flex items-center justify-center gap-4 ">
+            <button className="flex items-center justify-center cursor-pointer px-2 py-2 bg-[#850000]/10 rounded-lg text-[#850000] hover:text-[#c20b0b]">
+                <Trash size={17}/>
+            </button>
+            <button className="flex items-center justify-center cursor-pointer px-2 py-2 rounded-lg bg-[#cf8b1c]/10 text-[#cf8b1c] hover:text-[#f1af46]">
+                <Pencil size={20}  />
+            </button>
+            
+        </div>
+    )
+}
