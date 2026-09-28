@@ -15,9 +15,9 @@ export default function CustomTable({
                 rows }: CustomTableProps){
 
     return(
-        <table className=" w-full text-center shadow-[0_0_12px_rgba(163,92,122,0.30)] rounded-xl">
+        <table className=" w-full text-center shadow-[0_0_12px_rgba(163,92,122,0.30)] ">
             <thead >
-                <tr className="bg-[#A35C7A]/10  text-[#A35C7A]">
+                <tr className="bg-[#A35C7A]/10  text-[#A35C7A] ">
                 {
                     columns.map((column)=>(
                         <th 
@@ -32,7 +32,9 @@ export default function CustomTable({
                 {rows.map((row)=>(
                         <tr key={row.id}>
                             {row.cells.map((cell,index)=>(
-                                <td key={index}>
+                                <td 
+                                    className="px-2 py-2 text-[#601D49] "
+                                    key={index}>
                                     {cell}
                                 </td>
                             ))}
