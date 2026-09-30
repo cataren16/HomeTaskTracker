@@ -3,7 +3,7 @@
 import Header from "@/components/Header";
 import LastDoneTaskCard from "@/components/LastDoneActivitiesCard";
 import { useEffect, useState } from "react";
-import supabase from "@/lib/supabase";
+import supabase from "@/lib/supabase/client";
 
 type LoadLastDoneActivites = {
     id: string,

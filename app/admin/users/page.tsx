@@ -1,6 +1,6 @@
 'use client'
 import CustomTable from "@/components/table/CustomTable"
-import supabase from "@/lib/supabase";
+import supabase from "@/lib/supabase/client";
 import { useState, useEffect } from "react";
 import UserTableCell from "@/components/table/UserTableCell";
 import RoleTableCell from "@/components/table/RoleTableCell";

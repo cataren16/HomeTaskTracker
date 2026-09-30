@@ -29,7 +29,7 @@ import {
     Sparkles,
     Wind
 } from "lucide-react";
-import supabase from '@/lib/supabase';
+import supabase from '@/lib/supabase/client';
 
 
 const lastDoneActivityIcon = {

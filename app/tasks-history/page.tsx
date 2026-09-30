@@ -2,7 +2,7 @@
 
 import Header from "@/components/Header"
 import TasksHistoryCard from "@/components/TasksHistoryCard"
-import supabase from "@/lib/supabase"
+import supabase from "@/lib/supabase/client"
 import { useState, useEffect, use } from "react"
 import {TaskHistoryItem} from "@/types/taskHistory"
 import FilterDropdown from "@/components/FilterDropdown"

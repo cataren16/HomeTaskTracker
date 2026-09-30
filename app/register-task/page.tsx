@@ -5,7 +5,7 @@ import {CalendarCog, ChevronDown,ChevronUp, SquareCheckBig,Check } from 'lucide-
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import TaskCard from "@/components/TaskCard";
-import supabase from "@/lib/supabase";
+import supabase from "@/lib/supabase/client";
 import Calendar from "@/components/Calendar";
 import SuccesPopUp from "@/components/SuccesPopUp";
 import ErrorPopUp from "@/components/ErrorPopUp";

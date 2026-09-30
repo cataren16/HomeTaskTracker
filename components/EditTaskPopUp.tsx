@@ -3,7 +3,7 @@
 import Calendar from "./Calendar"
 import { useState, useEffect } from "react"
 import {Pencil,X,ChevronDown,ChevronUp,Check} from 'lucide-react'
-import supabase from "@/lib/supabase";
+import supabase from "@/lib/supabase/client";
 import ErrorPopUp from "@/components/ErrorPopUp"
 
 import {
