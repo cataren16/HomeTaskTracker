@@ -5,7 +5,7 @@ import {CalendarCog, ChevronDown,ChevronUp, SquareCheckBig,Check } from 'lucide-
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import TaskCard from "@/components/TaskCard";
-import supabase from "@/lib/supabase/client";
+import { createClient } from "@/lib/supabase/client";
 import Calendar from "@/components/Calendar";
 import SuccesPopUp from "@/components/SuccesPopUp";
 import ErrorPopUp from "@/components/ErrorPopUp";
@@ -25,6 +25,7 @@ const [errorMessage, setErrorMessage]=useState<string>("");
 const [userId, setuserId] = useState<string>();
 const [activityCounts , setActivityCounts] = useState<Record<string,number>>({});
 const [countsRefresh, setCountsRefresh] = useState(0);
+const supabase = createClient();
 
 function handleSelectedTask(id: string){
     setSelectedTaskIds(previous =>{

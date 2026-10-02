@@ -2,12 +2,13 @@
 
 import {  House, UserShield, LogOut } from "lucide-react";
 import { useRouter } from "next/navigation";
-import supabase from "@/lib/supabase/client";
+import { createClient } from "@/lib/supabase/client";
 import Link from "next/link";
 
 export default function Header(){
 
     const router = useRouter();
+    const supabase = createClient();
 
     async function handleLogOut(){
 

@@ -3,7 +3,7 @@
 import Calendar from "./Calendar"
 import { useState, useEffect } from "react"
 import {Pencil,X,ChevronDown,ChevronUp,Check} from 'lucide-react'
-import supabase from "@/lib/supabase/client";
+import { createClient } from "@/lib/supabase/client";
 import ErrorPopUp from "@/components/ErrorPopUp"
 
 import {
@@ -49,6 +49,7 @@ export default function EditTaskPopUp(
     const [activities, setActivities] = useState<any[]>([]);
     const [selectedActivity, setSelectedActivity]=useState<Activity>(activity);
     const [errorMessage, setErrorMessage]=useState<string | null>(null);
+    const supabase = createClient();
    
 
 

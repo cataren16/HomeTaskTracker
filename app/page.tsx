@@ -3,7 +3,7 @@
 
 import { HousePlus, HouseHeart, ClockAlert } from "lucide-react";
 import OptionCard from "@/components/OptionCard";
-import supabase from "@/lib/supabase/client";
+import { createClient } from "@/lib/supabase/client";
 import Header from "@/components/Header";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
@@ -11,6 +11,7 @@ import { useRouter } from "next/navigation";
 
 export default function Home() {
 
+  const supabase = createClient();
   const router = useRouter();
   useEffect(()=>{
 

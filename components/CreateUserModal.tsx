@@ -1,12 +1,19 @@
 
-
+"use client";
 
 import {UserRoundPlus} from "lucide-react"
 import FormInput from "@/components/form/FormInput"
 import CustomDropDown from "./CustomDropDown"
-import { useState } from "react"
+import { useEffect, useState } from "react"
+import ErrorPopUp from "./ErrorPopUp";
 
-export default function CreateUserModal(){
+type CreateUserModalProps ={
+    onCloseModal : ()=>void;
+    onUserCreated : () => void;
+}
+
+
+export default function CreateUserModal({onCloseModal, onUserCreated}: CreateUserModalProps){
 
     const roleOptions = [
          {id: "MEMBRU", label:"Membru"},
@@ -18,11 +25,58 @@ export default function CreateUserModal(){
         {id: "INACTIV", label:"Inactiv"}
     ]
 
-    const [userRole, setUserRole] = useState(roleOptions[1].id)
-    const [userStatus, setUserStatus] = useState(statusOptions[1].id)
+    const [userRole, setUserRole] = useState(roleOptions[0].id)
+    const [userStatus, setUserStatus] = useState(statusOptions[0].id)
+    const [userName, setUserName] = useState("");
+    const [userEmail, setUserEmail] = useState("");
+    const [showErrorPopUp, setShowErrorPopUp] = useState(false);
+    const [errorMessage, setErrorMessage]= useState("");
+
+    async function handleCreateUser(){
+
+    //fetch data to server.ts in order to save da info of the new user 
+    const response = await fetch("/api/admin/users",{
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            name:userName,
+            email:userEmail,
+            role:userRole,
+            status: userStatus
+        })
+    })
+
+    //if saving faild then show pop up error for some seconds
+    if(!response.ok){
+        setShowErrorPopUp(true);
+        setErrorMessage("Eroare la crearea utilizatorului!");
+        return;
+    }
+
+    onCloseModal();
+    onUserCreated();
+}
+
+    useEffect(()=>{
+
+            if(!showErrorPopUp) return;
+
+            const timer = setTimeout(()=>{
+                setShowErrorPopUp(false);
+            },2000);
+
+            return () => clearTimeout(timer);
+
+
+        }, [showErrorPopUp]);
+
+
+
 
     return(
-
+        <>
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm px-4">
             <div className="flex flex-col items-center justify-center bg-[#faf2f2] w-full max-w-md rounded-2xl py-2 gap-5 shadow-[0_0_8px_rgba(255,0,0,0.50)]">
                 <div className="flex justify-start items-center gap-2 w-full px-3">
@@ -39,10 +93,15 @@ export default function CreateUserModal(){
                         <FormInput
                             label="Nume Complet"
                             placeholder="Introduceți numele utilizatorului"
+                            value={userName}
+                            onValueChanged={setUserName}
+
                          />
                          <FormInput
                             label="Adresă Email"
                             placeholder="Introduceți adresa de email"
+                            value={userEmail}
+                            onValueChanged={setUserEmail}
                          />
 
                          <div className="flex gap-3 w-full justify-center items-center">
@@ -57,11 +116,21 @@ export default function CreateUserModal(){
                              </div>
                          </div>
                           <div className="flex gap-5 justify-between items-center w-full">
-                            <button className="flex-1  bg-[#ecd8e5] rounded-lg text-[#601D49] px-2 py-2 text-base font-semibold cursor-pointer hover:shadow-md">Anulează</button>
-                            <button className="flex-1  bg-[#601D49]/50 rounded-lg text-[#FEFCFC] px-2 py-2 text-base font-semibold cursor-pointer hover:shadow-md">Creează Utilizator</button>
+                            <button 
+                                type="button"
+                                className="flex-1  bg-[#ecd8e5] rounded-lg text-[#601D49] px-2 py-2 text-base font-semibold cursor-pointer hover:shadow-md"
+                                onClick={onCloseModal}>Anulează</button>
+                            <button 
+                                type="button"
+                                className="flex-1  bg-[#601D49]/50 rounded-lg text-[#FEFCFC] px-2 py-2 text-base font-semibold cursor-pointer hover:shadow-md"
+                                onClick={handleCreateUser}>Creează Utilizator</button>
                           </div>
                      </div>
             </div>
         </div>
+
+      {showErrorPopUp && (<ErrorPopUp errorMessage={errorMessage}/>)}
+
+     </>
     )
 }
