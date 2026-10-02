@@ -5,6 +5,7 @@ import { useState, useEffect } from 'react';
 import EditTaskPopUp from './EditTaskPopUp';
 import WarningPopUp from "@/components/WarningPopUp"
 import ErrorPopUp from "@/components/ErrorPopUp"
+import { createClient } from "@/lib/supabase/client";
 
 type loadTask={
     id_activitate : string,
@@ -29,7 +30,7 @@ import {
     Sparkles,
     Wind
 } from "lucide-react";
-import supabase from '@/lib/supabase';
+
 
 
 const lastDoneActivityIcon = {
@@ -59,7 +60,7 @@ export default function TaskHistoryCard({
      const[showEditPopUp, setShowEditPopUp]=useState(false);
      const [showWarningPopUp, setShowWarningPopUp]=useState(false);
      const [showErrorMessage, setShowErrorMessage]=useState<string | null>(null);
-
+    const supabase = createClient();
 
 
     async function deteleTask(p_id_task : string){

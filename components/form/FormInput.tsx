@@ -2,9 +2,11 @@
 
 type FormInputProps={
     label : string,
-    placeholder: string
+    placeholder: string,
+    value: string,
+    onValueChanged: (value : string) => void;
 }
-export default function FormInput({label, placeholder}: FormInputProps){
+export default function FormInput({label, placeholder, value, onValueChanged}: FormInputProps){
     
     return(
         
@@ -17,6 +19,8 @@ export default function FormInput({label, placeholder}: FormInputProps){
         <input
             type="text"
             placeholder={placeholder}
+            value={value}
+            onChange={(e)=>onValueChanged(e.target.value)}
             className="
                 w-full
                 rounded-xl

@@ -1,6 +1,6 @@
 'use client'
 import CustomTable from "@/components/table/CustomTable"
-import supabase from "@/lib/supabase";
+import { createClient } from "@/lib/supabase/client";
 import { useState, useEffect } from "react";
 import UserTableCell from "@/components/table/UserTableCell";
 import RoleTableCell from "@/components/table/RoleTableCell";
@@ -10,6 +10,9 @@ import TableActions from "@/components/table/TableActions";
 import Header from "@/components/Header";
 import {Plus} from "lucide-react"
 import CreateUserModal from "@/components/CreateUserModal"
+
+
+
 
 type AdminUser = {
     p_id: string;
@@ -33,6 +36,7 @@ export default function Users(){
 
     const [users, setUsers] = useState<AdminUser[]>([]);
     const [showAddUserModal, setShowAddUserModal]= useState(false);
+    const supabase = createClient();
 
     async function loadUsers(){
 
@@ -79,7 +83,7 @@ export default function Users(){
             </div>
             </div>
 
-            {showAddUserModal ? <CreateUserModal/> : null}
+            {showAddUserModal ? <CreateUserModal onCloseModal={()=>setShowAddUserModal(false)} onUserCreated={loadUsers}/> : null}
         </div>
     )
 }

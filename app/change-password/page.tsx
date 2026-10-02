@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import supabase from "@/lib/supabase";
+import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
 import {MopSparkles, MailCheck, EyeClosed,Eye} from 'lucide-react'
 
@@ -15,6 +15,7 @@ export default function ChangePassword(){
     const [showConfirmedPassword, setShowConfirmedPassword] = useState(false);
     const [message, setMessage] = useState("");
     const router = useRouter();
+    const supabase = createClient();
 
     // useEffect(()=>{
 

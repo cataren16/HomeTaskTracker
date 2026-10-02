@@ -2,7 +2,7 @@
 
 import Header from "@/components/Header"
 import TasksHistoryCard from "@/components/TasksHistoryCard"
-import supabase from "@/lib/supabase"
+import { createClient } from "@/lib/supabase/client";
 import { useState, useEffect, use } from "react"
 import {TaskHistoryItem} from "@/types/taskHistory"
 import FilterDropdown from "@/components/FilterDropdown"
@@ -31,6 +31,7 @@ export default function TasksHistory(){
     const [selectedActivity, setSelectedActivity]=useState<string | null>(null);
     const [selectedStartDate, setSelectedStartDate] = useState<Date | null>(null);
     const [selectedEndDate, setSelectedEndDate] = useState<Date | null>(null);
+    const supabase = createClient();
 
 
     async function loadAllTasks(){
