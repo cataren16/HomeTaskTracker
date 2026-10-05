@@ -10,10 +10,12 @@ import ErrorPopUp from "./ErrorPopUp";
 type CreateUserModalProps ={
     onCloseModal : ()=>void;
     onUserCreated : () => void;
+    showTemporaryPassword : () => void;
+    setTemporaryPassword : (temporaryPassword : string) => void;
 }
 
 
-export default function CreateUserModal({onCloseModal, onUserCreated}: CreateUserModalProps){
+export default function CreateUserModal({onCloseModal, onUserCreated, showTemporaryPassword, setTemporaryPassword}: CreateUserModalProps){
 
     const roleOptions = [
          {id: "MEMBRU", label:"Membru"},
@@ -48,6 +50,8 @@ export default function CreateUserModal({onCloseModal, onUserCreated}: CreateUse
         })
     })
 
+    const data = await response.json();
+
     //if saving faild then show pop up error for some seconds
     if(!response.ok){
         setShowErrorPopUp(true);
@@ -55,8 +59,13 @@ export default function CreateUserModal({onCloseModal, onUserCreated}: CreateUse
         return;
     }
 
+    
+
     onCloseModal();
     onUserCreated();
+    showTemporaryPassword();
+    setTemporaryPassword(data.temporaryPassword);
+
 }
 
     useEffect(()=>{
