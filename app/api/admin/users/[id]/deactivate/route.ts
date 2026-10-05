@@ -53,7 +53,10 @@ export async function PATCH(
       
         //verifying the target user existence 
 
-        const {data: targetUser, error: targetUserError}= await supabase
+
+        const adminSupabase = createAdminClient();
+
+        const {data: targetUser, error: targetUserError}= await adminSupabase
             .from("Utilizatori")
             .select()
             .eq("id", id)
@@ -76,7 +79,7 @@ export async function PATCH(
         }
 
 
-        const adminSupabase = createAdminClient();
+       
 
         //update the user's status 
 
