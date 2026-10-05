@@ -10,6 +10,7 @@ import TableActions from "@/components/table/TableActions";
 import Header from "@/components/Header";
 import {Plus} from "lucide-react"
 import CreateUserModal from "@/components/CreateUserModal"
+import TemporaryPasswordModal from "@/components/TemporaryPsswordModal";
 
 
 
@@ -36,6 +37,8 @@ export default function Users(){
 
     const [users, setUsers] = useState<AdminUser[]>([]);
     const [showAddUserModal, setShowAddUserModal]= useState(false);
+    const [showTemporaryPassword, setShowTemporaryPassword] = useState(true);
+    const [temporaryPassword, setTemporaryPassword] = useState("");
     const supabase = createClient();
 
     async function loadUsers(){
@@ -83,7 +86,14 @@ export default function Users(){
             </div>
             </div>
 
-            {showAddUserModal ? <CreateUserModal onCloseModal={()=>setShowAddUserModal(false)} onUserCreated={loadUsers}/> : null}
+            {showAddUserModal ? <CreateUserModal 
+                                    onCloseModal={()=>setShowAddUserModal(false)} 
+                                    onUserCreated={loadUsers} 
+                                    showTemporaryPassword={()=>setShowTemporaryPassword(true)}
+                                    setTemporaryPassword={setTemporaryPassword}/> : null}
+            {showTemporaryPassword ? <TemporaryPasswordModal 
+                                    temporaryPassword={temporaryPassword}
+                                    onCloseModal={() => setShowTemporaryPassword(false)}/> : null}
         </div>
     )
 }
