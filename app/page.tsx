@@ -5,51 +5,14 @@ import { HousePlus, HouseHeart, ClockAlert } from "lucide-react";
 import OptionCard from "@/components/OptionCard";
 import { createClient } from "@/lib/supabase/client";
 import Header from "@/components/Header";
-import { useEffect } from "react";
 import { useRouter } from "next/navigation";
+import useAccessGuard from "@/hooks/useAccessGuard";
 
 
 export default function Home() {
 
-  const supabase = createClient();
-  const router = useRouter();
-  useEffect(()=>{
-
-    async function checkAccess(){
-    const {data} = await supabase.auth.getUser();
-
-    if(!data.user){
-      router.push("login");
-      return;}
-
-    const {data: userProfile, error: profileError }= await supabase
-      .from("Utilizatori")
-      .select("*")
-      .eq("id",data.user.id)
-      .single()
-
-    if(!userProfile || profileError){
-      await supabase.auth.signOut();
-      router.push("/login");
-      return;
-    }
-
-    if(userProfile.status === "INACTIV"){
-      await supabase.auth.signOut();
-      router.push("/login");
-      return;
-    }
-
-    if(userProfile.trebuie_schimbata_parola){
-      router.push("/change-password");
-      return;
-    }
-
-    }
-
-    checkAccess();
-
-  },[]);
+  useAccessGuard();
+  
 
 
   return (

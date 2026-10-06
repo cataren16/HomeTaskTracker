@@ -9,12 +9,13 @@ import { createClient } from "@/lib/supabase/client";
 import Calendar from "@/components/Calendar";
 import SuccesPopUp from "@/components/SuccesPopUp";
 import ErrorPopUp from "@/components/ErrorPopUp";
+import useAccessGuard from "@/hooks/useAccessGuard";
 
 
 
 export default function RegisterPage(){
 
-const router = useRouter();
+
 const [activities, setActivities] = useState<any[]>([]);
 const  [date, setDate] = useState(new Date());
 const [showCalendar, setShowCalendar] = useState(false);
@@ -22,10 +23,11 @@ const [selectedTaskIds, setSelectedTaskIds] = useState<string[]>([]);
 const [showSucces, setShowSucces] = useState<boolean>(false);
 const [showError, setShowError] = useState<boolean>(false);
 const [errorMessage, setErrorMessage]=useState<string>("");
-const [userId, setuserId] = useState<string>();
 const [activityCounts , setActivityCounts] = useState<Record<string,number>>({});
 const [countsRefresh, setCountsRefresh] = useState(0);
 const supabase = createClient();
+useAccessGuard();
+
 
 function handleSelectedTask(id: string){
     setSelectedTaskIds(previous =>{
@@ -105,43 +107,6 @@ function handleSelectedTask(id: string){
 
     useEffect(()=>{
 
-        async function checkAccess() {
-            
-
-            const {data, error} = await supabase.auth.getUser();
-
-            if(!data.user || error){
-                router.push("/login");
-                return;
-            }
-
-            setuserId(data.user.id);
-
-            const {data: userProfile, error: profileError} = await supabase
-                .from("Utilizatori")
-                .select("*")
-                .eq("id", data.user.id)
-                .single();
-
-            if(!userProfile || profileError){
-                await supabase.auth.signOut();
-                router.push("/login");
-                return;
-            }
-
-            if(userProfile.status === "INACTIV"){
-                await supabase.auth.signOut();
-                router.push("/login");
-                return;
-            }
-
-            if(userProfile.trebuie_schimbata_parola){
-                router.push("/change-password");
-                return;
-            }
-
-        }
-
         async function loadActivities(){
 
             const {data, error} = await supabase
@@ -157,7 +122,7 @@ function handleSelectedTask(id: string){
                 console.log(data);
         }
 
-        checkAccess();
+        
         loadActivities();
         setCountsRefresh(1);
 

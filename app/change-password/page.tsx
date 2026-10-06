@@ -17,42 +17,6 @@ export default function ChangePassword(){
     const router = useRouter();
     const supabase = createClient();
 
-    // useEffect(()=>{
-
-    //     async function checkAccess(){
-
-    //         const {data} = await supabase.auth.getUser();
-
-    //         if(!data.user){
-    //             router.push("/login");
-    //             return;
-    //         }
-
-    //         const {data : profileUser} = await supabase
-    //             .from("Utilizatori")
-    //             .select("*")
-    //             .eq("id", data.user.id)
-    //             .single()
-
-    //         if(!profileUser){
-    //             router.push("/login");
-    //             return;
-    //         }
-    //         if(!profileUser.trebuie_schimbata_parola){
-    //             router.push("/login");
-    //             return;
-    //         }
-
-    //         if(profileUser.status === "INACTIV"){
-    //             router.push("/login");
-    //             return;
-    //         }
-
-    //     }
-
-    //     checkAccess();
-
-    // },[]);
 
     async function handleSubmit(e: React.FormEvent){
         e.preventDefault();
@@ -69,38 +33,26 @@ export default function ChangePassword(){
             return;
         }
 
-        const { error } = await supabase.auth.updateUser({
-            password,
+         const response = await fetch("/api/change-password", {
+            method: "PATCH",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                password,
+            }),
         });
 
-    
-        if (error) {
-            setMessage("A apărut o eroare. Încearcă din nou!");
+        const data = await response.json();
+
+        if (!response.ok) {
+            setMessage(data.error ?? "A apărut o eroare. Încearcă din nou!");
             return;
         }
 
-        const {data: userData, error: profileError } = await supabase.auth.getUser();
-
-        if(profileError || !userData.user){
-            setMessage("Nu s-au putut încărca datele utilizatorului!");
-            return;
-        }
-
-        const { error: updateProfileError} = await supabase
-            .from("Utilizatori")
-            .update({trebuie_schimbata_parola : false})
-            .eq("id",userData.user.id);
-
-        if(updateProfileError){
-            setMessage("A apărut o eroare. Încearcă din nou!");
-            return ;
-        } else{
-            router.push("/");
-        }
-
-
-        
+        router.push("/");
     } 
+
     useEffect(() =>{
 
         async function loadUser(){
@@ -123,16 +75,19 @@ export default function ChangePassword(){
                 router.push("/login");
                 return;
             }
-            if(!profileUser.trebuie_schimbata_parola){
-                router.push("/");
-                return;
-            }
 
             if(profileUser.status === "INACTIV"){
                 await supabase.auth.signOut();
                 router.push("/login");
                 return;
             }
+            
+            if(!profileUser.trebuie_schimbata_parola){
+                router.push("/");
+                return;
+            }
+
+
         }
         loadUser();
        

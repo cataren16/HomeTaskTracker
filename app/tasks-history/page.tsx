@@ -8,6 +8,7 @@ import {TaskHistoryItem} from "@/types/taskHistory"
 import FilterDropdown from "@/components/FilterDropdown"
 import {UserRound, Menu} from 'lucide-react'
 import FiltruCalendar from "@/components/FiltruCalendar"
+import useAccessGuard from "@/hooks/useAccessGuard";
 
 
 type HistoryFilterUser = {
@@ -32,6 +33,7 @@ export default function TasksHistory(){
     const [selectedStartDate, setSelectedStartDate] = useState<Date | null>(null);
     const [selectedEndDate, setSelectedEndDate] = useState<Date | null>(null);
     const supabase = createClient();
+    useAccessGuard();
 
 
     async function loadAllTasks(){
