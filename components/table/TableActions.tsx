@@ -6,15 +6,13 @@ import { useState } from "react"
 
 type TableActionsProps ={
     onConfirmDelete: () => Promise<boolean>;
+    onEditOption: () => void;
 }
 
-export default function TableActions({onConfirmDelete} : TableActionsProps){
+export default function TableActions({onConfirmDelete, onEditOption} : TableActionsProps){
 
     const [deleteOption, setDeleteOption] = useState(false);
     
-    async function handleConfirm(){
-        return true;
-    }
 
     return(
         <div className="flex items-center justify-center gap-4 ">
@@ -23,7 +21,9 @@ export default function TableActions({onConfirmDelete} : TableActionsProps){
                 onClick={()=>setDeleteOption(true)}>
                     <Trash size={17}/>
             </button>
-            <button className="flex items-center justify-center cursor-pointer px-2 py-2 rounded-lg bg-[#cf8b1c]/10 text-[#cf8b1c] hover:text-[#f1af46]">
+            <button 
+                className="flex items-center justify-center cursor-pointer px-2 py-2 rounded-lg bg-[#cf8b1c]/10 text-[#cf8b1c] hover:text-[#f1af46]"
+                onClick={onEditOption}>
                 <Pencil size={20}  />
             </button>
             
