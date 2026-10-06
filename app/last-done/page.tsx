@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import LastDoneTaskCard from "@/components/LastDoneActivitiesCard";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import useAccessGuard from "@/hooks/useAccessGuard";
 
 type LoadLastDoneActivites = {
     id: string,
@@ -18,7 +19,8 @@ type LoadLastDoneActivites = {
 export default function lastDoneActivities(){
 
     const supabase = createClient();
-   const [lastDoneActivities, setLastDoneActivities] = useState<LoadLastDoneActivites[]>([])
+    const [lastDoneActivities, setLastDoneActivities] = useState<LoadLastDoneActivites[]>([]);
+    useAccessGuard();
 
     useEffect(()=>{
 
