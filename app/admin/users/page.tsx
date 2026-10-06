@@ -37,7 +37,7 @@ export default function Users(){
 
     const [users, setUsers] = useState<AdminUser[]>([]);
     const [showAddUserModal, setShowAddUserModal]= useState(false);
-    const [showTemporaryPassword, setShowTemporaryPassword] = useState(true);
+    const [showTemporaryPassword, setShowTemporaryPassword] = useState(false);
     const [temporaryPassword, setTemporaryPassword] = useState("");
     const supabase = createClient();
 
@@ -53,6 +53,29 @@ export default function Users(){
         setUsers(data ?? []);
     }
 
+
+    async function handleDeactivateAccount(id : string){
+
+        //send the request for changing the status's user 
+
+        const response = await fetch(`/api/admin/users/${id}/deactivate`,{
+            method: "PATCH"
+        })
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            console.error(data.error);
+            return false;
+        }
+
+        loadUsers();
+
+        return true;
+
+
+    }
+
     useEffect(() => {
         loadUsers();
     }, []);
@@ -66,7 +89,7 @@ export default function Users(){
             <RoleTableCell rol={user.p_rol}/>,
             <StatusTableCell status={ user.p_status}/>,
             <NegativPozitivTableCell stare={  user.p_trebuie_schimbata_parola}/>,
-            <TableActions/>
+            <TableActions onConfirmDelete={() => handleDeactivateAccount(user.p_id)}/>
         ]
     }));
     return(
