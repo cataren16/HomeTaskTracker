@@ -6,6 +6,7 @@ import FormInput from "@/components/form/FormInput"
 import CustomDropDown from "./CustomDropDown"
 import { useEffect, useState } from "react"
 import ErrorPopUp from "./ErrorPopUp";
+import { createClient } from "@/lib/supabase/client";
 
 type SelectedUser = {
     id : string,
@@ -40,6 +41,10 @@ export default function EditUserModal({onCloseModal, onUserEdited, selectedUser}
     const [userEmail, setUserEmail] = useState(selectedUser?.email);
     const [showErrorPopUp, setShowErrorPopUp] = useState(false);
     const [errorMessage, setErrorMessage]= useState("");
+    const [isEditingSelf, setIsEditingSelf] = useState<boolean | null>(null);
+    const supabase = createClient();
+
+
 
     async function handleEditUser(id : string){
 
@@ -88,7 +93,21 @@ export default function EditUserModal({onCloseModal, onUserEdited, selectedUser}
         }, [showErrorPopUp]);
 
 
+    useEffect(()=>{
 
+        async function checkIfEditingSelf(){
+
+            const {data, error}= await supabase.auth.getUser();
+
+            if(error || !data.user){
+                return;
+            }
+
+            setIsEditingSelf(data.user.id === selectedUser.id)
+        }
+
+        checkIfEditingSelf();
+    }, [selectedUser.id]);
 
     return(
         <>
@@ -118,7 +137,7 @@ export default function EditUserModal({onCloseModal, onUserEdited, selectedUser}
                             value={userEmail}
                             onValueChanged={setUserEmail}
                          />
-
+                        {!isEditingSelf ? ( 
                          <div className="flex gap-3 w-full justify-center items-center">
                             <div className="flex flex-col items-start justofy-center gap-1 w-full">
                                 <p  className="text-[#601D49] text-sm font-semibold">Rol</p>
@@ -129,7 +148,7 @@ export default function EditUserModal({onCloseModal, onUserEdited, selectedUser}
                                 <p  className="text-[#601D49] text-sm font-semibold">Status</p>
                                 <CustomDropDown selectedOption={userStatus} options={statusOptions} onSelectedOption={setUserStatus}/>
                              </div>
-                         </div>
+                         </div>) : null}
                           <div className="flex gap-5 justify-between items-center w-full">
                             <button 
                                 type="button"
