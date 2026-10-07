@@ -6,14 +6,13 @@ import UserTableCell from "@/components/table/UserTableCell";
 import RoleTableCell from "@/components/table/RoleTableCell";
 import StatusTableCell from "@/components/table/StatusTableCell";
 import NegativPozitivTableCell from "@/components/table/NegativPozitivTableCell"
-import TableActions from "@/components/table/TableActions";
 import Header from "@/components/Header";
 import {Plus} from "lucide-react"
 import CreateUserModal from "@/components/CreateUserModal"
 import TemporaryPasswordModal from "@/components/TemporaryPsswordModal";
 import EditUserModal from "@/components/EditUserModal";
 import UserTableActions from "@/components/table/UserTableActions";
-
+import ErrorPopUp from "@/components/ErrorPopUp";
 
 
 
@@ -52,6 +51,8 @@ export default function Users(){
     const [showTemporaryPassword, setShowTemporaryPassword] = useState(false);
     const [temporaryPassword, setTemporaryPassword] = useState("");
     const [selectedUser, setSelectedUser] = useState<SelectedUser | null>(null);
+    const [showErrorModal, setErrorModal]= useState(false);
+    const [messageError, setMessageError]=useState("");
     const supabase = createClient();
 
     async function loadUsers(){
@@ -59,7 +60,8 @@ export default function Users(){
         const {data, error} = await supabase.rpc("get_all_users");
 
         if(error){
-            console.error(error.message);
+            setMessageError(error.message);
+            setErrorModal(true);
             return;
         }
 
@@ -86,12 +88,46 @@ export default function Users(){
 
         return true;
 
+    }
+
+    async function handleResetPasswordAccount(id: string){
+
+        const response = await fetch(`/api/admin/users/${id}/reset-password`,{
+            method: "PATCH"
+        })
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            setMessageError(data.error);
+            setErrorModal(true);
+            return ;
+        }
+
+        setTemporaryPassword(data.temporaryPassword);
+        setShowTemporaryPassword(true);
+
+        loadUsers();
 
     }
 
     useEffect(() => {
         loadUsers();
     }, []);
+
+        useEffect(()=>{
+
+            if(messageError === null) return;
+
+            const timer = setTimeout(()=>{
+                setErrorModal(false);
+                setMessageError("");
+            },1000);
+
+            return () => clearTimeout(timer);
+
+
+        }, [messageError]);
 
 
     
@@ -114,7 +150,8 @@ export default function Users(){
                         status: user.p_status
                     })
                     
-                    setShowEditUserModal(true)}}/>
+                    setShowEditUserModal(true)}}
+                onResetPassword={()=>handleResetPasswordAccount(user.p_id)}/>
         ]
     }));
     return(
@@ -134,19 +171,20 @@ export default function Users(){
             </div>
             </div>
 
-            {showAddUserModal ? <CreateUserModal 
+            {showAddUserModal && <CreateUserModal 
                                     onCloseModal={()=>setShowAddUserModal(false)} 
                                     onUserCreated={loadUsers} 
                                     showTemporaryPassword={()=>setShowTemporaryPassword(true)}
-                                    setTemporaryPassword={setTemporaryPassword}/> : null}
-            {showTemporaryPassword ? <TemporaryPasswordModal 
+                                    setTemporaryPassword={setTemporaryPassword}/>}
+            {showTemporaryPassword && <TemporaryPasswordModal 
                                     temporaryPassword={temporaryPassword}
-                                    onCloseModal={() => setShowTemporaryPassword(false)}/> : null}
+                                    onCloseModal={() => setShowTemporaryPassword(false)}/>}
             {showEditUserModal && selectedUser ? <EditUserModal 
                                     onCloseModal={()=>setShowEditUserModal(false)}
                                     onUserEdited={loadUsers}
                                     selectedUser={selectedUser}
                                     /> : null}
+            {showErrorModal && <ErrorPopUp errorMessage={messageError}/> }
         </div>
     )
 }
