@@ -11,6 +11,8 @@ import Header from "@/components/Header";
 import {Plus} from "lucide-react"
 import CreateUserModal from "@/components/CreateUserModal"
 import TemporaryPasswordModal from "@/components/TemporaryPsswordModal";
+import EditUserModal from "@/components/EditUserModal";
+
 
 
 
@@ -23,6 +25,14 @@ type AdminUser = {
     p_trebuie_schimbata_parola: boolean;
     p_email: string;
 };
+
+type SelectedUser = {
+    id : string,
+    name : string, 
+    email : string,
+    role : string,
+    status : string
+}
 
 const columns = [
     "Utilizator",
@@ -37,8 +47,10 @@ export default function Users(){
 
     const [users, setUsers] = useState<AdminUser[]>([]);
     const [showAddUserModal, setShowAddUserModal]= useState(false);
+    const [showEditUserModal, setShowEditUserModal] = useState(false);
     const [showTemporaryPassword, setShowTemporaryPassword] = useState(false);
     const [temporaryPassword, setTemporaryPassword] = useState("");
+    const [selectedUser, setSelectedUser] = useState<SelectedUser | null>(null);
     const supabase = createClient();
 
     async function loadUsers(){
@@ -89,7 +101,19 @@ export default function Users(){
             <RoleTableCell rol={user.p_rol}/>,
             <StatusTableCell status={ user.p_status}/>,
             <NegativPozitivTableCell stare={  user.p_trebuie_schimbata_parola}/>,
-            <TableActions onConfirmDelete={() => handleDeactivateAccount(user.p_id)}/>
+            <TableActions 
+                onConfirmDelete={() => handleDeactivateAccount(user.p_id)} 
+                onEditOption={()=>{
+                    
+                    setSelectedUser({
+                        id: user.p_id,
+                        name: user.p_name,
+                        email: user.p_email,
+                        role: user.p_rol,
+                        status: user.p_status
+                    })
+                    
+                    setShowEditUserModal(true)}}/>
         ]
     }));
     return(
@@ -117,6 +141,11 @@ export default function Users(){
             {showTemporaryPassword ? <TemporaryPasswordModal 
                                     temporaryPassword={temporaryPassword}
                                     onCloseModal={() => setShowTemporaryPassword(false)}/> : null}
+            {showEditUserModal && selectedUser ? <EditUserModal 
+                                    onCloseModal={()=>setShowEditUserModal(false)}
+                                    onUserEdited={loadUsers}
+                                    selectedUser={selectedUser}
+                                    /> : null}
         </div>
     )
 }
