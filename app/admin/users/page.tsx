@@ -12,6 +12,7 @@ import {Plus} from "lucide-react"
 import CreateUserModal from "@/components/CreateUserModal"
 import TemporaryPasswordModal from "@/components/TemporaryPsswordModal";
 import EditUserModal from "@/components/EditUserModal";
+import UserTableActions from "@/components/table/UserTableActions";
 
 
 
@@ -101,7 +102,7 @@ export default function Users(){
             <RoleTableCell rol={user.p_rol}/>,
             <StatusTableCell status={ user.p_status}/>,
             <NegativPozitivTableCell stare={  user.p_trebuie_schimbata_parola}/>,
-            <TableActions 
+            <UserTableActions 
                 onConfirmDelete={() => handleDeactivateAccount(user.p_id)} 
                 onEditOption={()=>{
                     
