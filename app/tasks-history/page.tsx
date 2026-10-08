@@ -1,13 +1,13 @@
 'use client'
 
-import Header from "@/components/Header"
-import TasksHistoryCard from "@/components/TasksHistoryCard"
+import Header from "@/components/layout/Header"
+import TasksHistoryCard from "@/components/tasks-history/TasksHistoryCard"
 import { createClient } from "@/lib/supabase/client";
 import { useState, useEffect, use } from "react"
 import {TaskHistoryItem} from "@/types/taskHistory"
-import FilterDropdown from "@/components/FilterDropdown"
+import FilterDropdown from "@/components/form/FilterDropdown"
 import {UserRound, Menu} from 'lucide-react'
-import FiltruCalendar from "@/components/FiltruCalendar"
+import FiltruCalendar from "@/components/calendar/FiltruCalendar"
 import useAccessGuard from "@/hooks/useAccessGuard";
 
 

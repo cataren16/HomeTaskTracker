@@ -1,14 +1,14 @@
 "use client"
 
-import Header from "@/components/Header";
+import Header from "@/components/layout/Header";
 import {CalendarCog, ChevronDown,ChevronUp, SquareCheckBig,Check } from 'lucide-react'
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import TaskCard from "@/components/TaskCard";
+import TaskCard from "@/components/register-task/TaskCard";
 import { createClient } from "@/lib/supabase/client";
-import Calendar from "@/components/Calendar";
-import SuccesPopUp from "@/components/SuccesPopUp";
-import ErrorPopUp from "@/components/ErrorPopUp";
+import Calendar from "@/components/calendar/Calendar";
+import SuccesPopUp from "@/components/feedback/SuccesPopUp";
+import ErrorPopUp from "@/components/feedback/ErrorPopUp";
 import useAccessGuard from "@/hooks/useAccessGuard";
 
 

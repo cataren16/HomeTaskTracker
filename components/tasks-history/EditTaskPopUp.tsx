@@ -1,10 +1,10 @@
 'use client'
 
-import Calendar from "./Calendar"
+import Calendar from "../calendar/Calendar"
 import { useState, useEffect } from "react"
 import {Pencil,X,ChevronDown,ChevronUp,Check} from 'lucide-react'
 import { createClient } from "@/lib/supabase/client";
-import ErrorPopUp from "@/components/ErrorPopUp"
+import ErrorPopUp from "@/components/feedback/ErrorPopUp"
 
 import {
     Trash2,

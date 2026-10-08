@@ -1,7 +1,7 @@
 'use client'
 
 import {Trash,Pencil} from "lucide-react"
-import WarningPopUp from "@/components/WarningPopUp"
+import WarningPopUp from "@/components/feedback/WarningPopUp"
 import { useState } from "react"
 import { TableActionsProps } from "@/types/tableActions"
 

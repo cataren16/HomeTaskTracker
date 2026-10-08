@@ -1,5 +1,5 @@
-import Header from "@/components/Header"
-import OptionCard from "@/components/OptionCard"
+import Header from "@/components/layout/Header"
+import OptionCard from "@/components/layout/OptionCard"
 import { UserRoundCog, HousePlus } from "lucide-react"
 
 export default function adminDashboard(){

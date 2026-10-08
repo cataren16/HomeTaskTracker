@@ -2,17 +2,17 @@
 import CustomTable from "@/components/table/CustomTable"
 import { createClient } from "@/lib/supabase/client";
 import { useState, useEffect } from "react";
-import UserTableCell from "@/components/table/UserTableCell";
-import RoleTableCell from "@/components/table/RoleTableCell";
+import UserTableCell from "@/components/users/UserTableCell";
+import RoleTableCell from "@/components/users/RoleTableCell";
 import StatusTableCell from "@/components/table/StatusTableCell";
 import NegativPozitivTableCell from "@/components/table/NegativPozitivTableCell"
-import Header from "@/components/Header";
+import Header from "@/components/layout/Header";
 import {Plus} from "lucide-react"
-import CreateUserModal from "@/components/CreateUserModal"
-import TemporaryPasswordModal from "@/components/TemporaryPsswordModal";
-import EditUserModal from "@/components/EditUserModal";
-import UserTableActions from "@/components/table/UserTableActions";
-import ErrorPopUp from "@/components/ErrorPopUp";
+import CreateUserModal from "@/components/users/CreateUserModal"
+import TemporaryPasswordModal from "@/components/users/TemporaryPsswordModal";
+import EditUserModal from "@/components/users/EditUserModal";
+import UserTableActions from "@/components/users/UserTableActions";
+import ErrorPopUp from "@/components/feedback/ErrorPopUp";
 
 
 
@@ -80,7 +80,8 @@ export default function Users(){
         const data = await response.json();
 
         if (!response.ok) {
-            console.error(data.error);
+            setMessageError(data.console);
+            setErrorModal(true);
             return false;
         }
 
@@ -164,13 +165,14 @@ export default function Users(){
                     <Plus size={20} strokeWidth={2.5} />
                     <p className="text-sm font-semibold ">Utilizator Nou</p>
                 </button>
-            <div className="flex justify-center items-center px-2 py-2 w-full rounded-2xl shadow-[0_0_12px_rgba(163,92,122,0.30)]">
+            <div className="w-full overflow-x-auto  rounded-2xl shadow-[0_0_12px_rgba(163,92,122,0.30)]">
+            <div className="min-w-[750px] px-2 py-2">
             <CustomTable
                 columns={columns}
                 rows={rows}/>
             </div>
             </div>
-
+            </div>
             {showAddUserModal && <CreateUserModal 
                                     onCloseModal={()=>setShowAddUserModal(false)} 
                                     onUserCreated={loadUsers} 

@@ -6,7 +6,7 @@ type RoleTableCellProps = {
 export default function RoleTableCell({rol}:RoleTableCellProps){
 
     return(
-        <div className={`flex justify-center items-center gap-2 rounded-lg ${rol === 'ADMIN' ? "bg-[#601D49]/20" 
+        <div className={`flex justify-center items-center gap-2 rounded-lg px-2 ${rol === 'ADMIN' ? "bg-[#601D49]/20" 
                                                                                             : rol === 'MEMBRU'
                                                                                                 ? "bg-[#F3D6DF] text-[#A35C7A]"  : "bg-gray-400 text-gray-800"} py-2`}>
           {rol === 'ADMIN' ? <ChessQueen size={15} strokeWidth={2.5} /> 
