@@ -18,10 +18,10 @@ export default function adminDashboard(){
                 />
                 <OptionCard
                     background="bg-[#601D49]"
-                    text="Utilizatori"
+                    text="Activitati"
                      icon={HousePlus}
-                     href="/register-task"
-                    textSecundar="Creează și editează bd utilizatori"
+                     href="admin/activities"
+                    textSecundar="Creează și editează bd avtivitati"
          
 
                 />
