@@ -3,8 +3,8 @@
 import {CalendarCheck2, User,Clock,Pencil,Trash} from 'lucide-react'
 import { useState, useEffect } from 'react';
 import EditTaskPopUp from './EditTaskPopUp';
-import WarningPopUp from "@/components/WarningPopUp"
-import ErrorPopUp from "@/components/ErrorPopUp"
+import WarningPopUp from "@/components/feedback/WarningPopUp"
+import ErrorPopUp from "@/components/feedback/ErrorPopUp"
 import { createClient } from "@/lib/supabase/client";
 
 type loadTask={

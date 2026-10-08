@@ -1,7 +1,7 @@
 'use client'
 
-import Header from "@/components/Header";
-import LastDoneTaskCard from "@/components/LastDoneActivitiesCard";
+import Header from "@/components/layout/Header";
+import LastDoneTaskCard from "@/components/last-done-tasks/LastDoneActivitiesCard";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import useAccessGuard from "@/hooks/useAccessGuard";

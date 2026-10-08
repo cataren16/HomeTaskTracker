@@ -1,4 +1,4 @@
-import TableActions from "./TableActions"
+import TableActions from "../table/TableActions"
 import {RotateCcw}  from 'lucide-react'
 import { TableActionsProps } from "@/types/tableActions"
 import { table } from "console";

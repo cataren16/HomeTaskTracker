@@ -3,27 +3,19 @@
 
 import {UserRoundPlus} from "lucide-react"
 import FormInput from "@/components/form/FormInput"
-import CustomDropDown from "./CustomDropDown"
+import CustomDropDown from "../form/CustomDropDown"
 import { useEffect, useState } from "react"
-import ErrorPopUp from "./ErrorPopUp";
-import { createClient } from "@/lib/supabase/client";
-
-type SelectedUser = {
-    id : string,
-    name : string, 
-    email : string,
-    role : string,
-    status : string
-}
+import ErrorPopUp from "../feedback/ErrorPopUp";
 
 type CreateUserModalProps ={
     onCloseModal : ()=>void;
-    onUserEdited : () => void;
-    selectedUser : SelectedUser ;
+    onUserCreated : () => void;
+    showTemporaryPassword : () => void;
+    setTemporaryPassword : (temporaryPassword : string) => void;
 }
 
 
-export default function EditUserModal({onCloseModal, onUserEdited, selectedUser}: CreateUserModalProps){
+export default function CreateUserModal({onCloseModal, onUserCreated, showTemporaryPassword, setTemporaryPassword}: CreateUserModalProps){
 
     const roleOptions = [
          {id: "MEMBRU", label:"Membru"},
@@ -35,22 +27,18 @@ export default function EditUserModal({onCloseModal, onUserEdited, selectedUser}
         {id: "INACTIV", label:"Inactiv"}
     ]
 
-    const [userRole, setUserRole] = useState(selectedUser?.role)
-    const [userStatus, setUserStatus] = useState(selectedUser?.status)
-    const [userName, setUserName] = useState(selectedUser?.name);
-    const [userEmail, setUserEmail] = useState(selectedUser?.email);
+    const [userRole, setUserRole] = useState(roleOptions[0].id)
+    const [userStatus, setUserStatus] = useState(statusOptions[0].id)
+    const [userName, setUserName] = useState("");
+    const [userEmail, setUserEmail] = useState("");
     const [showErrorPopUp, setShowErrorPopUp] = useState(false);
     const [errorMessage, setErrorMessage]= useState("");
-    const [isEditingSelf, setIsEditingSelf] = useState<boolean | null>(null);
-    const supabase = createClient();
 
-
-
-    async function handleEditUser(id : string){
+    async function handleCreateUser(){
 
     //fetch data to server.ts in order to save da info of the new user 
-    const response = await fetch(`/api/admin/users/${id}/edit`,{
-        method: "PATCH",
+    const response = await fetch("/api/admin/users",{
+        method: "POST",
         headers: {
             "Content-Type": "application/json"
         },
@@ -67,15 +55,16 @@ export default function EditUserModal({onCloseModal, onUserEdited, selectedUser}
     //if saving faild then show pop up error for some seconds
     if(!response.ok){
         setShowErrorPopUp(true);
-        setErrorMessage("Eroare la editarea utilizatorului!");
+        setErrorMessage("Eroare la crearea utilizatorului!");
         return;
     }
 
     
 
     onCloseModal();
-    onUserEdited();
-
+    onUserCreated();
+    showTemporaryPassword();
+    setTemporaryPassword(data.temporaryPassword);
 
 }
 
@@ -93,21 +82,7 @@ export default function EditUserModal({onCloseModal, onUserEdited, selectedUser}
         }, [showErrorPopUp]);
 
 
-    useEffect(()=>{
 
-        async function checkIfEditingSelf(){
-
-            const {data, error}= await supabase.auth.getUser();
-
-            if(error || !data.user){
-                return;
-            }
-
-            setIsEditingSelf(data.user.id === selectedUser.id)
-        }
-
-        checkIfEditingSelf();
-    }, [selectedUser.id]);
 
     return(
         <>
@@ -118,26 +93,26 @@ export default function EditUserModal({onCloseModal, onUserEdited, selectedUser}
                         <UserRoundPlus size={25} className="text-[#A35C7A]"/>
                     </div>
                         <div className="flex flex-col justify-center items-start">
-                            <p className="text-[#601D49] font-semibold text-lg">Editează Utilizator</p>
-                            <p className="text-[#601D49] font-light text-xs">Actualizează datele utilizatorului modificând câmpurile afisate.</p>
+                            <p className="text-[#601D49] font-semibold text-lg">Adaugă Utilizator</p>
+                            <p className="text-[#601D49] font-light text-xs">Completează datele pentru a creea un utilizator nou.</p>
                         </div>
                     </div>
                     <div className="flex flex-col gap-3 jutify-center items-start w-full px-4">
                        
                         <FormInput
                             label="Nume Complet"
-                            placeholder="Editați numele utilizatorului"
+                            placeholder="Introduceți numele utilizatorului"
                             value={userName}
                             onValueChanged={setUserName}
 
                          />
                          <FormInput
                             label="Adresă Email"
-                            placeholder="Editați adresa de email"
+                            placeholder="Introduceți adresa de email"
                             value={userEmail}
                             onValueChanged={setUserEmail}
                          />
-                        {!isEditingSelf ? ( 
+
                          <div className="flex gap-3 w-full justify-center items-center">
                             <div className="flex flex-col items-start justofy-center gap-1 w-full">
                                 <p  className="text-[#601D49] text-sm font-semibold">Rol</p>
@@ -148,7 +123,7 @@ export default function EditUserModal({onCloseModal, onUserEdited, selectedUser}
                                 <p  className="text-[#601D49] text-sm font-semibold">Status</p>
                                 <CustomDropDown selectedOption={userStatus} options={statusOptions} onSelectedOption={setUserStatus}/>
                              </div>
-                         </div>) : null}
+                         </div>
                           <div className="flex gap-5 justify-between items-center w-full">
                             <button 
                                 type="button"
@@ -157,7 +132,7 @@ export default function EditUserModal({onCloseModal, onUserEdited, selectedUser}
                             <button 
                                 type="button"
                                 className="flex-1  bg-[#601D49]/50 rounded-lg text-[#FEFCFC] px-2 py-2 text-base font-semibold cursor-pointer hover:shadow-md"
-                                onClick={()=>handleEditUser(selectedUser.id)}>Actualizează Datele</button>
+                                onClick={handleCreateUser}>Creează Utilizator</button>
                           </div>
                      </div>
             </div>

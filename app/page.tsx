@@ -2,9 +2,9 @@
 
 
 import { HousePlus, HouseHeart, ClockAlert } from "lucide-react";
-import OptionCard from "@/components/OptionCard";
+import OptionCard from "@/components/layout/OptionCard";
 import { createClient } from "@/lib/supabase/client";
-import Header from "@/components/Header";
+import Header from "@/components/layout/Header";
 import { useRouter } from "next/navigation";
 import useAccessGuard from "@/hooks/useAccessGuard";
 
