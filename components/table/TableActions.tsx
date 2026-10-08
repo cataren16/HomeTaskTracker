@@ -3,11 +3,9 @@
 import {Trash,Pencil} from "lucide-react"
 import WarningPopUp from "@/components/WarningPopUp"
 import { useState } from "react"
+import { TableActionsProps } from "@/types/tableActions"
 
-type TableActionsProps ={
-    onConfirmDelete: () => Promise<boolean>;
-    onEditOption: () => void;
-}
+
 
 export default function TableActions({onConfirmDelete, onEditOption} : TableActionsProps){
 
@@ -24,7 +22,7 @@ export default function TableActions({onConfirmDelete, onEditOption} : TableActi
             <button 
                 className="flex items-center justify-center cursor-pointer px-2 py-2 rounded-lg bg-[#cf8b1c]/10 text-[#cf8b1c] hover:text-[#f1af46]"
                 onClick={onEditOption}>
-                <Pencil size={20}  />
+                <Pencil size={17}  />
             </button>
             
             {deleteOption ? <WarningPopUp warningMessage="Sigur stergi utilizatorul?" onClose={()=>setDeleteOption(false)} onConfirm={onConfirmDelete}/> : null}
