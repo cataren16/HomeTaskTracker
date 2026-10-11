@@ -1,13 +1,22 @@
-import Header from "@/components/layout/Header"
-import { useState } from "react";
 
+'use client'
+import Header from "@/components/layout/Header"
+import ErrorPopUp from "@/components/feedback/ErrorPopUp";
+import { createClient } from "@/lib/supabase/client";
+import { useState, useEffect } from "react";
+import ActivityTableCell from "@/components/activities/ActivityTabelCell";
+import ActivityTableDesciption from "@/components/activities/ActivityTableDescription";
+import CustomTable from "@/components/table/CustomTable";
+import {Plus} from 'lucide-react'
+import StatusTableCell from "@/components/table/StatusTableCell";
+import ActivityTableDailyLimit from "@/components/activities/ActivityTableDailyLimit";
 
 type AdminActivities = {
-    p_id: string;
-    p_name: string;
-    p_status: string;
-    p_description: string;
-    p_limit: number;
+    id: string;
+    nume: string;
+    status: string;
+    descriere: string;
+    daily_limit: number;
 };
 
 const columns = [
@@ -15,22 +24,87 @@ const columns = [
     "Descriere",
     "Limită Zilnică",
     "Status",
-    "Acțiuni"
+    //"Acțiuni"
 ];
+
+
 
 export default function Activities(){
 
     const [activities, setActivities] = useState<AdminActivities[]>([]);
+    const [showErrorModal, setShowErrorModal] = useState(false);
+    const [errorMessage, setErrorMessage] = useState<string>("");
+    const supabase= createClient();
+
+    useEffect(()=>{
+
+        loadActivities();
+    },[]);
 
     async function loadActivities(){
+
+        const {data , error}= await supabase
+            .from("Activitati")
+            .select("*");
+
+        if(error){
+            setErrorMessage("Eroare load activitati");
+            setShowErrorModal(true);
+            return;
+        }
+
+        setActivities(data ?? []);
+        console.log(data);
+
         
     }
 
+    useEffect(()=>{
+    
+        if(errorMessage === null) return;
+    
+        const timer = setTimeout(()=>{
+            setShowErrorModal(false);
+            setErrorMessage("");
+        },1000);
+    
+        return () => clearTimeout(timer);
+    
+    
+    }, [errorMessage]);
+
+
+    const rows = activities.map((activity)=>({
+            id: activity.id,
+            cells: [
+                <ActivityTableCell name={activity.nume}/>,
+                <ActivityTableDesciption text={activity.descriere}/>,
+                <ActivityTableDailyLimit number={activity.daily_limit}/>,
+                <StatusTableCell status={activity.status}/>
+            ]
+        }));
+
+
     return(
-         <div className="flex flex-col items-center w-full min-h-screen bg-[#FFF7F5] gap-5 ">
-                    <Header/>
-
-
+        <div className="flex flex-col items-center w-full min-h-screen bg-[#FFF7F5] gap-5 ">
+            <Header/>
+            <div className="flex flex-col justify-center items-end px-5 py-5 w-full gap-5">
+                <button 
+                    className=" flex items-center justify-center gap-2 bg-[#A35C7A] px-5 py-2 rounded-lg hover:bg-[#A35C7A]/50 hover:text-[#A35C7A] text-[#FFF7F5] cursor-pointer">
+                    <Plus size={20} strokeWidth={2.5} />
+                    <p className="text-sm font-semibold ">Activitate Nouă</p>
+                </button>
+            <div className="w-full overflow-x-auto  rounded-2xl shadow-[0_0_12px_rgba(163,92,122,0.30)]">
+            <div className="min-w-[750px] px-2 py-2">
+            <CustomTable
+                columns={columns}
+                rows={rows}/>
+            </div>
+            </div>
+            </div>
+            {showErrorModal && (<ErrorPopUp errorMessage={errorMessage}/>)}
         </div>
+        
+        
     )
 }
