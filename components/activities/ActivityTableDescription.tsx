@@ -10,7 +10,7 @@ export default function ActivityTableDesciption({text}:ActivityTableDescriptionP
     return(
 
         <div className="flex justify-start items-center gap-3 px-1 py-1">
-              <p className="text-md font-semibold ">{text}</p>
+              <p className="text-sm font-light ">{text}</p>
         </div>
     )
 }
