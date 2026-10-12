@@ -5,25 +5,9 @@ import { useState, useEffect } from "react"
 import {Pencil,X,ChevronDown,ChevronUp,Check} from 'lucide-react'
 import { createClient } from "@/lib/supabase/client";
 import ErrorPopUp from "@/components/feedback/ErrorPopUp"
+import { activityIcons } from "@/config/activityIcons";
 
-import {
-    Trash2,
-    Bath,
-    Utensils,
-    Circle,
-    BedDouble,
-    Sparkles,
-    Wind
-} from "lucide-react";
 
-const HistoryActivityIcon = {
-     trash: Trash2,
-    bath: Bath,
-    dishes: Utensils,
-    vacuum: Wind,
-    mop: Sparkles,
-    bed: BedDouble,
-};
 type Activity = {
     id: string;
     nume: string;
@@ -115,7 +99,8 @@ useEffect(()=>{
 
     },[]);
 
-    const Icon = HistoryActivityIcon[selectedActivity.icon_key as keyof typeof HistoryActivityIcon ] ?? Circle
+    const Icon = activityIcons[selectedActivity.icon_key as keyof typeof activityIcons].icon ?? activityIcons.default.icon;
+      
 
     return(
      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm px-4 py-4">
@@ -153,7 +138,7 @@ useEffect(()=>{
                         <div className="flex flex-col w-full max-h-48 min-h-0 overflow-y-auto overscroll-contain rounded-lg bg-[#FEFCFC] px-2 py-2 gap-1 ">
                                 {activities.map((activity)=>{
                                     
-                                    const Icon = HistoryActivityIcon[activity.icon_key as keyof typeof HistoryActivityIcon ] ?? Circle
+                                    const Icon = activityIcons[activity.icon_key as keyof typeof activityIcons].icon ?? activityIcons.default.icon;
                                     return (
                                     
                                     <button type="button"

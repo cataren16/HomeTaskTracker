@@ -1,24 +1,10 @@
 
 
 import { ClockAlert,CalendarCog,User} from 'lucide-react'
-import {
-    Trash2,
-    Bath,
-    Utensils,
-    Circle,
-    BedDouble,
-    Sparkles,
-    Wind
-} from "lucide-react";
+import { activityIcons } from "@/config/activityIcons";
 
-const lastDoneActivityIcon = {
-     trash: Trash2,
-    bath: Bath,
-    dishes: Utensils,
-    vacuum: Wind,
-    mop: Sparkles,
-    bed: BedDouble,
-};
+
+
 
 type lastDoneTaskCard ={
     user_name: string | null,
@@ -36,7 +22,7 @@ export default function LastDoneActivitiesCard({
     activity_done
 }: lastDoneTaskCard){
 
-    const Icon = lastDoneActivityIcon[icon_key as keyof typeof lastDoneActivityIcon ] ?? Circle
+    const Icon = activityIcons[icon_key as keyof typeof activityIcons].icon ?? activityIcons.default.icon;
 
     const today = new Date();
 
