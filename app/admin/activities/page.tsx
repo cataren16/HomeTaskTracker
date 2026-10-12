@@ -10,6 +10,7 @@ import CustomTable from "@/components/table/CustomTable";
 import {Plus} from 'lucide-react'
 import StatusTableCell from "@/components/table/StatusTableCell";
 import ActivityTableDailyLimit from "@/components/activities/ActivityTableDailyLimit";
+import CreateActivityModal from "@/components/activities/CreateActivityModal";
 
 type AdminActivities = {
     id: string;
@@ -35,6 +36,7 @@ export default function Activities(){
     const [activities, setActivities] = useState<AdminActivities[]>([]);
     const [showErrorModal, setShowErrorModal] = useState(false);
     const [errorMessage, setErrorMessage] = useState<string>("");
+    const [showCreateActivityModal, setShowCreateActivityModal] = useState(false);
     const supabase= createClient();
 
     useEffect(()=>{
@@ -91,7 +93,8 @@ export default function Activities(){
             <Header/>
             <div className="flex flex-col justify-center items-end px-5 py-5 w-full gap-5">
                 <button 
-                    className=" flex items-center justify-center gap-2 bg-[#A35C7A] px-5 py-2 rounded-lg hover:bg-[#A35C7A]/50 hover:text-[#A35C7A] text-[#FFF7F5] cursor-pointer">
+                    className=" flex items-center justify-center gap-2 bg-[#A35C7A] px-5 py-2 rounded-lg hover:bg-[#A35C7A]/50 hover:text-[#A35C7A] text-[#FFF7F5] cursor-pointer"
+                    onClick={()=>setShowCreateActivityModal(true)}>
                     <Plus size={20} strokeWidth={2.5} />
                     <p className="text-sm font-semibold ">Activitate Nouă</p>
                 </button>
@@ -104,6 +107,7 @@ export default function Activities(){
             </div>
             </div>
             {showErrorModal && (<ErrorPopUp errorMessage={errorMessage}/>)}
+            {showCreateActivityModal && (<CreateActivityModal onCloseModal={()=>setShowCreateActivityModal(false)}/>)}
         </div>
         
         
