@@ -3,7 +3,7 @@
 import Header from "@/components/layout/Header"
 import ErrorPopUp from "@/components/feedback/ErrorPopUp";
 import { createClient } from "@/lib/supabase/client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, act } from "react";
 import ActivityTableCell from "@/components/activities/ActivityTabelCell";
 import ActivityTableDesciption from "@/components/activities/ActivityTableDescription";
 import CustomTable from "@/components/table/CustomTable";
@@ -17,6 +17,7 @@ type AdminActivities = {
     status: string;
     descriere: string;
     daily_limit: number;
+    icon_key: string;
 };
 
 const columns = [
@@ -77,7 +78,7 @@ export default function Activities(){
     const rows = activities.map((activity)=>({
             id: activity.id,
             cells: [
-                <ActivityTableCell name={activity.nume}/>,
+                <ActivityTableCell name={activity.nume} icon_key={activity.icon_key}/>,
                 <ActivityTableDesciption text={activity.descriere}/>,
                 <ActivityTableDailyLimit number={activity.daily_limit}/>,
                 <StatusTableCell status={activity.status}/>
