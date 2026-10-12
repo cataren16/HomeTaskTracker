@@ -1,15 +1,17 @@
 import { HousePlus } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import FormInput from '../form/FormInput';
 import { activityIcons } from '@/config/activityIcons';
 import CustomDropDown from '../form/CustomDropDown';
-import {Infinity} from "lucide-react"
+import ErrorPopUp from '../feedback/ErrorPopUp';
+
 
 type CreateActivityModalProps = {
     onCloseModal : () =>void;
+    onActivityCreated : () =>void;
 }
 
-export default function CreateActivityModal({onCloseModal}:CreateActivityModalProps){
+export default function CreateActivityModal({onCloseModal,onActivityCreated}:CreateActivityModalProps){
 
     const iconOptions = Object.entries(activityIcons).map(
         ([key, value]) => ({
@@ -34,8 +36,59 @@ export default function CreateActivityModal({onCloseModal}:CreateActivityModalPr
     const [activityTitle, setActivityTitle]=useState("");
     const [activityDescription, setActivityDescription] = useState("");
     const [selectedIcon, setSelectedIcon] = useState(iconOptions[0].id);
-    const [activityStatus, setActivityStatus] = useState(statusOptions[0].id)
-    const [activityDailyLimit, setActivityDailyLimit] = useState(DailyLimitOptions[0].id)
+    const [activityStatus, setActivityStatus] = useState(statusOptions[0].id);
+    const [activityDailyLimit, setActivityDailyLimit] = useState(DailyLimitOptions[0].id);
+     const [showErrorPopUp, setShowErrorPopUp] = useState(false);
+    const [errorMessage, setErrorMessage]= useState("");
+
+    async function handleCreateActivity(){
+
+        const response = await fetch("/api/admin/activities",{
+
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                nume:activityTitle,
+                descriere:activityDescription,
+                daily_limit:activityDailyLimit,
+                status: activityStatus,
+                icon_key : selectedIcon
+            })
+        })
+
+        const data = await response.json();
+
+        console.log("STATUS:", response.status);
+        console.log("SERVER RESPONSE:", data);
+
+        //if saving faild then show pop up error for some seconds
+        if(!response.ok){
+            setShowErrorPopUp(true);
+            setErrorMessage("Eroare la crearea activității!");
+        return;
+        }
+
+        onActivityCreated();
+        onCloseModal();
+        
+
+        
+    }
+
+    useEffect(()=>{
+    
+        if(!showErrorPopUp) return;
+    
+        const timer = setTimeout(()=>{
+                setShowErrorPopUp(false);
+        },2000);
+    
+        return () => clearTimeout(timer);
+    
+    
+    }, [showErrorPopUp]);
 
 
     return(
@@ -56,7 +109,7 @@ export default function CreateActivityModal({onCloseModal}:CreateActivityModalPr
 
                         <div className='flex-[2]'>
                         <FormInput
-                            label="Nume Complet"
+                            label="Nume Activitate"
                             placeholder="Numele activității"
                             value={activityTitle}
                             onValueChanged={setActivityTitle}
@@ -71,7 +124,7 @@ export default function CreateActivityModal({onCloseModal}:CreateActivityModalPr
 
                     </div>       
                     <FormInput
-                        label="Adresă Email"
+                        label="Descriere"
                         placeholder="Introduceți descrierea activității"
                         value={activityDescription}
                         onValueChanged={setActivityDescription}
@@ -96,11 +149,13 @@ export default function CreateActivityModal({onCloseModal}:CreateActivityModalPr
                             <button 
                                 type="button"
                                 className="flex-1  bg-[#601D49]/50 rounded-lg text-[#FEFCFC] px-2 py-2 text-base font-semibold cursor-pointer hover:shadow-md"
-                                onClick={onCloseModal}>Creează Activitate</button>
+                                onClick={handleCreateActivity}>Creează Activitate</button>
                           </div>
                         
                 </div>
             </div>
+
+            {showErrorPopUp && (<ErrorPopUp errorMessage={errorMessage}/>)}
         </div>
     )
 }

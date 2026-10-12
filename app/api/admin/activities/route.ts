@@ -45,9 +45,11 @@ export async function POST(request : Request){
     const {
         activityName,
         activityDescription,
-        status,
         dailyLimit,
+        status,
         icon_key,
+
+        
     } = body;
 
     const allowedStatuses = ["ACTIV", "INACTIV"];

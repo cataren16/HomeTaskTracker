@@ -107,7 +107,7 @@ export default function Activities(){
             </div>
             </div>
             {showErrorModal && (<ErrorPopUp errorMessage={errorMessage}/>)}
-            {showCreateActivityModal && (<CreateActivityModal onCloseModal={()=>setShowCreateActivityModal(false)}/>)}
+            {showCreateActivityModal && (<CreateActivityModal onCloseModal={()=>setShowCreateActivityModal(false)} onActivityCreated={loadActivities}/>)}
         </div>
         
         
