@@ -6,6 +6,7 @@ import EditTaskPopUp from './EditTaskPopUp';
 import WarningPopUp from "@/components/feedback/WarningPopUp"
 import ErrorPopUp from "@/components/feedback/ErrorPopUp"
 import { createClient } from "@/lib/supabase/client";
+import { activityIcons } from "@/config/activityIcons";
 
 type loadTask={
     id_activitate : string,
@@ -21,26 +22,6 @@ type loadTask={
     onTaskUpdated: () => Promise<void>
 }
 
-import {
-    Trash2,
-    Bath,
-    Utensils,
-    Circle,
-    BedDouble,
-    Sparkles,
-    Wind
-} from "lucide-react";
-
-
-
-const lastDoneActivityIcon = {
-     trash: Trash2,
-    bath: Bath,
-    dishes: Utensils,
-    vacuum: Wind,
-    mop: Sparkles,
-    bed: BedDouble,
-};
 
 export default function TaskHistoryCard({
     id_activitate,
@@ -56,11 +37,11 @@ export default function TaskHistoryCard({
     onTaskUpdated
 }:loadTask){
 
-     const Icon = lastDoneActivityIcon[icon_key as keyof typeof lastDoneActivityIcon ] ?? Circle
+     const Icon = activityIcons[icon_key as keyof typeof activityIcons].icon ?? activityIcons.default.icon;
      const[showEditPopUp, setShowEditPopUp]=useState(false);
      const [showWarningPopUp, setShowWarningPopUp]=useState(false);
      const [showErrorMessage, setShowErrorMessage]=useState<string | null>(null);
-    const supabase = createClient();
+     const supabase = createClient();
 
 
     async function deteleTask(p_id_task : string){

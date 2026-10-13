@@ -30,7 +30,9 @@ export default function CustomTable({
 
             <tbody>
                 {rows.map((row)=>(
-                        <tr key={row.id} className="border-b border-[#601D49]/10">
+                        <tr 
+                            key={row.id} 
+                            className="border-b border-[#601D49]/10">
                             {row.cells.map((cell,index)=>(
                                 <td 
                                     className="px-2 py-2 text-[#601D49] "

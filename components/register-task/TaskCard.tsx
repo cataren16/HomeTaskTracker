@@ -2,24 +2,9 @@
 
 import {CircleCheckBig} from 'lucide-react'
 import { useState } from 'react';
-import {
-    Trash2,
-    Bath,
-    Utensils,
-    Circle,
-    BedDouble,
-    Sparkles,
-    Wind
-} from "lucide-react";
+import { activityIcons } from "@/config/activityIcons";
 
-const activityIconRegistry = {
-     trash: Trash2,
-    bath: Bath,
-    dishes: Utensils,
-    vacuum: Wind,
-    mop: Sparkles,
-    bed: BedDouble,
-};
+
 
 type TaskCardProps={
     id: string, 
@@ -44,7 +29,7 @@ export default function TaskCard({
     
 }: TaskCardProps){
 
-       const Icon = activityIconRegistry[icon_key as keyof typeof activityIconRegistry] ?? Circle
+       const Icon = activityIcons[icon_key as keyof typeof activityIcons].icon ?? activityIcons.default.icon;
       
     return(
         <div className='flex relative bg-[#FEFCFC] justify-between rounded-lg shadow-md w-full px-3 py-3 gap-3 cursor-pointer hover:shadow-lg hover:bg-[#A35C7A]/5'
