@@ -141,6 +141,7 @@ export default function Users(){
             <NegativPozitivTableCell stare={  user.p_trebuie_schimbata_parola}/>,
             <UserTableActions 
                 onConfirmDelete={() => handleDeactivateAccount(user.p_id)} 
+                message="Ești sigur că vrei să dezactivezi contul?"
                 onEditOption={()=>{
                     
                     setSelectedUser({

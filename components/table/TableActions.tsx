@@ -7,7 +7,7 @@ import { TableActionsProps } from "@/types/tableActions"
 
 
 
-export default function TableActions({onConfirmDelete, onEditOption} : TableActionsProps){
+export default function TableActions({onConfirmDelete, onEditOption, message} : TableActionsProps){
 
     const [deleteOption, setDeleteOption] = useState(false);
     
@@ -25,7 +25,7 @@ export default function TableActions({onConfirmDelete, onEditOption} : TableActi
                 <Pencil size={17}  />
             </button>
             
-            {deleteOption ? <WarningPopUp warningMessage="Sigur stergi utilizatorul?" onClose={()=>setDeleteOption(false)} onConfirm={onConfirmDelete}/> : null}
+            {deleteOption ? <WarningPopUp warningMessage={message} onClose={()=>setDeleteOption(false)} onConfirm={onConfirmDelete}/> : null}
         </div>
         
     )

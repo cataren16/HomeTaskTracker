@@ -8,6 +8,8 @@ export async function POST(request : Request){
 
     const body = await request.json();
 
+    console.log("BODY RECEIVED:", body);
+
     const supabase = await createClient();
 
     const {
@@ -86,13 +88,7 @@ export async function POST(request : Request){
         );
     }
 
-    const iconOptions = Object.entries(activityIcons).map(
-        ([key, value]) => ({
-            id: key,
-            label: value.label
-        })
-    );
-
+ 
     const allowedIconKeys = Object.keys(activityIcons);
 
     if(typeof icon_key !== "string" || !allowedIconKeys.includes(icon_key)){

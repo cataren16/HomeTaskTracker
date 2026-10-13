@@ -56,7 +56,8 @@ export default function CustomDropDown({options,selectedOption,onSelectedOption}
                                             w-full
                                             bg-[#FEFCFC]
                                             rounded-b-xl
-                                            overflow-hidden
+                                            max-h-40
+                                            overflow-y-auto
                                             shadow-[0_4px_8px_rgba(163,92,122,0.15)]'>
                                 
                                 {options
