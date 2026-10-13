@@ -7,7 +7,7 @@ import { activityIcons } from '@/config/activityIcons';
 import CustomDropDown from '../form/CustomDropDown';
 import ErrorPopUp from '../feedback/ErrorPopUp';
 
-type selectedUActivity = {
+type selectedActivity = {
     id : string,
     name : string, 
     description : string,
@@ -19,7 +19,7 @@ type selectedUActivity = {
 type CreateUserModalProps ={
     onCloseModal : ()=>void;
     onActivityEdited : () => void;
-    selectedActivity : selectedUActivity ;
+    selectedActivity : selectedActivity ;
 }
 
 
@@ -52,6 +52,40 @@ export default function EditActivityModal({onCloseModal, onActivityEdited,select
         const [activityDailyLimit, setActivityDailyLimit] = useState(selectedActivity.daily_limit ?? DailyLimitOptions[0].id);
         const [showErrorPopUp, setShowErrorPopUp] = useState(false);
         const [errorMessage, setErrorMessage]= useState("");
+
+        async function handleEditActivity(id : string){
+
+        //fetch data to server.ts in order to save da info of the new user 
+        const response = await fetch(`/api/admin/activities/${id}/edit`,{
+            method: "PATCH",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+
+                activityName : activityTitle,
+                activityDescription : activityDescription,
+                status : activityStatus,
+                dailyLimit : activityDailyLimit,
+                icon_key : selectedIcon,
+            })
+        })
+
+        const data = await response.json();
+        console.log(data)
+
+        //if saving faild then show pop up error for some seconds
+        if(!response.ok){
+            setShowErrorPopUp(true);
+            setErrorMessage(data.error);
+            return;
+        }
+
+            onCloseModal();
+            onActivityEdited();
+
+
+        }
 
         useEffect(()=>{
     
@@ -121,7 +155,7 @@ export default function EditActivityModal({onCloseModal, onActivityEdited,select
                         <button 
                             type="button"
                             className="flex-1  bg-[#601D49]/50 rounded-lg text-[#FEFCFC] px-2 py-2 text-base font-semibold cursor-pointer hover:shadow-md"
-                            onClick={onActivityEdited}>Actualizează Activitatea</button>
+                            onClick={()=>handleEditActivity(selectedActivity.id)}>Actualizează Activitatea</button>
                     </div>
                 </div>
             </div>

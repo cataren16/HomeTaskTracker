@@ -83,7 +83,7 @@ export async function PATCH(
     const allowedStatuses = ["ACTIV", "INACTIV"];
     const allowedDailyLimit = ["NELIMITAT", "1", "2", "3", "4"];
 
-    if(typeof activityName !== "string" || activityName.trim().length <2){
+    if(typeof activityName !== "string" || activityName.trim().length <4){
         return NextResponse.json(
             {error: "Numele activității este invalid!"},
             {status: 400}

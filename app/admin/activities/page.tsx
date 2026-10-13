@@ -7,10 +7,12 @@ import { useState, useEffect, act } from "react";
 import ActivityTableCell from "@/components/activities/ActivityTabelCell";
 import ActivityTableDesciption from "@/components/activities/ActivityTableDescription";
 import CustomTable from "@/components/table/CustomTable";
-import {Plus} from 'lucide-react'
+import {Plus, Table} from 'lucide-react'
 import StatusTableCell from "@/components/table/StatusTableCell";
 import ActivityTableDailyLimit from "@/components/activities/ActivityTableDailyLimit";
 import CreateActivityModal from "@/components/activities/CreateActivityModal";
+import TableActions from "@/components/table/TableActions";
+import EditActivityModal from "@/components/activities/EditActivityModal";
 
 type AdminActivities = {
     id: string;
@@ -26,8 +28,17 @@ const columns = [
     "Descriere",
     "Limită Zilnică",
     "Status",
-    //"Acțiuni"
+    "Acțiuni"
 ];
+
+type selectedActivity = {
+    id : string,
+    name : string, 
+    description : string,
+    status : string,
+    daily_limit: string,
+    icon_key : string
+}
 
 
 
@@ -35,8 +46,10 @@ export default function Activities(){
 
     const [activities, setActivities] = useState<AdminActivities[]>([]);
     const [showErrorModal, setShowErrorModal] = useState(false);
+    const [showEditActivityModal, setShowEditActivityModal] = useState(false);
     const [errorMessage, setErrorMessage] = useState<string>("");
     const [showCreateActivityModal, setShowCreateActivityModal] = useState(false);
+    const [selectedActivity, setSelectedActivity] = useState<selectedActivity | null>(null);
     const supabase= createClient();
 
     useEffect(()=>{
@@ -62,6 +75,16 @@ export default function Activities(){
         
     }
 
+    async function handleDeactivateActivity(id : string){
+
+        //send the request for changing the status's user 
+
+    
+
+        return true;
+
+    }
+
     useEffect(()=>{
     
         if(errorMessage === null) return;
@@ -83,9 +106,21 @@ export default function Activities(){
                 <ActivityTableCell name={activity.nume} icon_key={activity.icon_key}/>,
                 <ActivityTableDesciption text={activity.descriere}/>,
                 <ActivityTableDailyLimit number={activity.daily_limit}/>,
-                <StatusTableCell status={activity.status}/>
-            ]
-        }));
+                <StatusTableCell status={activity.status}/>,
+                <TableActions onEditOption={()=>{
+                    
+                                setSelectedActivity({
+                                    id : activity.id,
+                                    name : activity.nume, 
+                                    description : activity.descriere,
+                                    status : activity.status,
+                                    daily_limit: String(activity.daily_limit),
+                                    icon_key : activity.icon_key
+                                })
+                    
+                                setShowEditActivityModal(true)}} onConfirmDelete={()=>handleDeactivateActivity(activity.id)}/>
+                    ]
+                }));
 
 
     return(
@@ -107,7 +142,13 @@ export default function Activities(){
             </div>
             </div>
             {showErrorModal && (<ErrorPopUp errorMessage={errorMessage}/>)}
-            {showCreateActivityModal && (<CreateActivityModal onCloseModal={()=>setShowCreateActivityModal(false)} onActivityCreated={loadActivities}/>)}
+            {showCreateActivityModal && (<CreateActivityModal 
+                                                onCloseModal={()=>setShowCreateActivityModal(false)} 
+                                                onActivityCreated={loadActivities}/>)}
+            {showEditActivityModal && selectedActivity ? (<EditActivityModal 
+                                                onCloseModal={()=>setShowEditActivityModal(false)}
+                                                onActivityEdited={loadActivities}
+                                                selectedActivity={selectedActivity}/>) : null}
         </div>
         
         
