@@ -72,9 +72,6 @@ export default function CreateActivityModal({onCloseModal,onActivityCreated}:Cre
 
         onActivityCreated();
         onCloseModal();
-        
-
-        
     }
 
     useEffect(()=>{
