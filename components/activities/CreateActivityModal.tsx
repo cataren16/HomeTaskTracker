@@ -38,7 +38,7 @@ export default function CreateActivityModal({onCloseModal,onActivityCreated}:Cre
     const [selectedIcon, setSelectedIcon] = useState(iconOptions[0].id);
     const [activityStatus, setActivityStatus] = useState(statusOptions[0].id);
     const [activityDailyLimit, setActivityDailyLimit] = useState(DailyLimitOptions[0].id);
-     const [showErrorPopUp, setShowErrorPopUp] = useState(false);
+    const [showErrorPopUp, setShowErrorPopUp] = useState(false);
     const [errorMessage, setErrorMessage]= useState("");
 
     async function handleCreateActivity(){
@@ -50,23 +50,24 @@ export default function CreateActivityModal({onCloseModal,onActivityCreated}:Cre
                 "Content-Type": "application/json"
             },
             body: JSON.stringify({
-                nume:activityTitle,
-                descriere:activityDescription,
-                daily_limit:activityDailyLimit,
-                status: activityStatus,
-                icon_key : selectedIcon
-            })
+            activityName: activityTitle,
+            activityDescription: activityDescription,
+            dailyLimit: activityDailyLimit,
+            status: activityStatus,
+            icon_key: selectedIcon
+})
         })
 
         const data = await response.json();
 
+        
         console.log("STATUS:", response.status);
         console.log("SERVER RESPONSE:", data);
 
         //if saving faild then show pop up error for some seconds
         if(!response.ok){
             setShowErrorPopUp(true);
-            setErrorMessage("Eroare la crearea activității!");
+            setErrorMessage(data.error);
         return;
         }
 
@@ -107,7 +108,7 @@ export default function CreateActivityModal({onCloseModal,onActivityCreated}:Cre
 
                     <div className='flex items-center justfy-start w-full gap-3'>
 
-                        <div className='flex-[2]'>
+                        <div className='flex-2'>
                         <FormInput
                             label="Nume Activitate"
                             placeholder="Numele activității"
@@ -117,7 +118,7 @@ export default function CreateActivityModal({onCloseModal,onActivityCreated}:Cre
                             />
                         </div>
 
-                        <div className=" flex-[1] flex flex-col items-start justofy-center gap-1 w-full">
+                        <div className=" flex-1 flex flex-col items-start justofy-center gap-1 w-full">
                                     <p  className="text-[#601D49] text-sm font-semibold">Limita Zilnică</p>
                                     <CustomDropDown options={DailyLimitOptions} selectedOption={activityDailyLimit} onSelectedOption={setActivityDailyLimit}/>
                         </div>

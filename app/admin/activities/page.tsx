@@ -57,7 +57,7 @@ export default function Activities(){
         }
 
         setActivities(data ?? []);
-        console.log(data);
+      
 
         
     }
