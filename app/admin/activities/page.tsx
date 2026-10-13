@@ -46,9 +46,10 @@ export default function Activities(){
 
     const [activities, setActivities] = useState<AdminActivities[]>([]);
     const [showErrorModal, setShowErrorModal] = useState(false);
-    const [showEditActivityModal, setShowEditActivityModal] = useState(false);
     const [errorMessage, setErrorMessage] = useState<string>("");
     const [showCreateActivityModal, setShowCreateActivityModal] = useState(false);
+    const [showEditActivityModal, setShowEditActivityModal] = useState(false);
+    const [showWarningModal, setShowWarningModal] = useState(false);
     const [selectedActivity, setSelectedActivity] = useState<selectedActivity | null>(null);
     const supabase= createClient();
 
@@ -79,7 +80,19 @@ export default function Activities(){
 
         //send the request for changing the status's user 
 
-    
+        const response = await fetch(`/api/admin/activities/${id}/deactivate`,{
+            method: "PATCH"
+        })
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            setErrorMessage(data.console);
+            setShowErrorModal(true);
+            return false;
+        }
+
+        loadActivities();
 
         return true;
 
@@ -118,7 +131,7 @@ export default function Activities(){
                                     icon_key : activity.icon_key
                                 })
                     
-                                setShowEditActivityModal(true)}} onConfirmDelete={()=>handleDeactivateActivity(activity.id)}/>
+                                setShowEditActivityModal(true)}} onConfirmDelete={()=>handleDeactivateActivity(activity.id)} message="Ești sigur că vrei să dezactivezi activitatea?"/>
                     ]
                 }));
 
