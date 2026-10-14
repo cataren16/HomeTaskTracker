@@ -50,11 +50,12 @@ export default function Header(){
     return(
         <header className="w-full flex justify-between items-center bg-[#EFE3E7] py-2 px-3 rounded-sm shadow-lg">
             <div className="flex items-center justify-center gap-2">
-                <House size={35} className="text-[#A35C7A]"/>
+                <Link href="/">
+                    <House size={35} className="text-[#A35C7A]"/>
+                </Link>
                 <div className="flex flex-col items-left justify-center">
                     <h1 className="font-extrabold text-md text-[#A35C7A]">Home Task Tracker</h1>
                     <p className="-mt-1 text-xs font-light text-[#7C7C7C]">Contabilitate în salahorie!</p>
-                    
                 </div>
                 
             </div>
