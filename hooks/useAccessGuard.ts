@@ -16,30 +16,30 @@ export default function useAccessGuard() {
             const {data, error} = await supabase.auth.getUser();
 
             if(!data.user || error){
-                router.push("/login");
+                router.replace("/login");
                 return;
             }
 
             const {data: userProfile, error: profileError} = await supabase
                 .from("Utilizatori")
-                .select("*")
+                .select("status, trebuie_schimbata_parola")
                 .eq("id", data.user.id)
                 .single();
 
             if(!userProfile || profileError){
                 await supabase.auth.signOut();
-                router.push("/login");
+                router.replace("/login");
                 return;
             }
 
             if(userProfile.status === "INACTIV"){
                 await supabase.auth.signOut();
-                router.push("/login");
+                router.replace("/login");
                 return;
             }
 
             if(userProfile.trebuie_schimbata_parola){
-                router.push("/change-password");
+                router.replace("/change-password");
                 return;
             }
 

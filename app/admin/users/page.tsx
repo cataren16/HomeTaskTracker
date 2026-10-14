@@ -97,7 +97,14 @@ export default function Users(){
             method: "PATCH"
         })
 
-        const data = await response.json();
+        const responseText = await response.text();
+
+        console.log("STATUS:", response.status);
+        console.log("RAW RESPONSE:", responseText);
+
+        const data = responseText
+            ? JSON.parse(responseText)
+            : null;
 
         if (!response.ok) {
             setMessageError(data.error);
