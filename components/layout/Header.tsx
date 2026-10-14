@@ -3,12 +3,37 @@
 import {  House, UserShield, LogOut } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 
 export default function Header(){
 
+    const [isAdmin, setIsAdmin] = useState(false);
+
     const router = useRouter();
     const supabase = createClient();
+
+    useEffect(()=>{
+        handleAdminAcces()
+    }, [])
+
+    async function handleAdminAcces(){
+
+        const {data, error} = await supabase.auth.getUser();
+
+        if(!data.user || error){
+            return;
+        }
+
+        const {data: userProfile, error: profileError} = await supabase
+            .from("Utilizatori")
+            .select("rol")
+            .eq("id", data.user.id)
+            .single();
+
+        setIsAdmin(userProfile?.rol === "ADMIN");
+
+    }
 
     async function handleLogOut(){
 
@@ -18,6 +43,7 @@ export default function Header(){
         }
         router.push("/login");
         return;
+
     }
 
 
@@ -33,11 +59,11 @@ export default function Header(){
                 
             </div>
             <div className="flex items-center justify-center gap-5">
-               <Link href="/admin">
+              {isAdmin && (<Link href="/admin">
                       <UserShield 
                         size={25} 
                         className="text-[#A35C7A]"/>
-               </Link>
+               </Link>)}
               
                 <button 
                     type="button" 
